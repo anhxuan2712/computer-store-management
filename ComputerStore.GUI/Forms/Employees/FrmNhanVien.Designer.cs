@@ -108,7 +108,6 @@ namespace ComputerStore.GUI.Forms.Employees
             lblMa.Size = new Size(57, 20);
             lblMa.TabIndex = 0;
             lblMa.Text = "Mã NV:";
-            lblMa.Click += lblMa_Click;
             // 
             // txtMa
             // 
@@ -431,7 +430,6 @@ namespace ComputerStore.GUI.Forms.Employees
             lblTimKiem.Size = new Size(73, 20);
             lblTimKiem.TabIndex = 6;
             lblTimKiem.Text = "Tìm kiếm:";
-            lblTimKiem.Click += lblTimKiem_Click;
             // 
             // txtTimKiem
             // 
@@ -463,7 +461,7 @@ namespace ComputerStore.GUI.Forms.Employees
             dgvNhanVien.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvNhanVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvNhanVien.ColumnHeadersHeight = 29;
-            dgvNhanVien.Location = new Point(-26, 344);
+            dgvNhanVien.Location = new Point(14, 344);
             dgvNhanVien.Margin = new Padding(3, 4, 3, 4);
             dgvNhanVien.MultiSelect = false;
             dgvNhanVien.Name = "dgvNhanVien";
@@ -471,7 +469,7 @@ namespace ComputerStore.GUI.Forms.Employees
             dgvNhanVien.RowHeadersVisible = false;
             dgvNhanVien.RowHeadersWidth = 51;
             dgvNhanVien.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvNhanVien.Size = new Size(1143, 461);
+            dgvNhanVien.Size = new Size(1138, 461);
             dgvNhanVien.TabIndex = 8;
             dgvNhanVien.CellFormatting += dgvNhanVien_CellFormatting;
             dgvNhanVien.SelectionChanged += dgvNhanVien_SelectionChanged;

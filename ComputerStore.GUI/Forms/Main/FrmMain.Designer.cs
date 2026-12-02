@@ -296,7 +296,6 @@ namespace ComputerStore.GUI.Forms.Main
             lblHuongDan.Size = new Size(1113, 360);
             lblHuongDan.TabIndex = 0;
             lblHuongDan.Text = resources.GetString("lblHuongDan.Text");
-            lblHuongDan.Click += lblHuongDan_Click;
             // 
             // lblThongTinPhien
             // 

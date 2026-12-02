@@ -159,10 +159,5 @@ namespace ComputerStore.GUI.Forms.Main
             CloseActiveForm();
             base.OnFormClosed(e);
         }
-
-        private void lblHuongDan_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

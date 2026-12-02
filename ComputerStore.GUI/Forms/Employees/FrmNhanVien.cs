@@ -294,15 +294,5 @@ namespace ComputerStore.GUI.Forms.Employees
 
         private static void ShowError(string message) =>
             MessageBox.Show(message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-        private void lblMa_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblTimKiem_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }
