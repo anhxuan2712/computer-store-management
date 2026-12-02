@@ -21,6 +21,36 @@ namespace ComputerStore.GUI.Forms.Main
             InitializeComponent();
         }
 
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void panel3_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblThongTinPhien_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pnlHome_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
         /* =====================================================================
          * HƯỚNG DẪN NỐI LẠI SAU KHI KÉO THẢ UI (Visual Studio Designer):
          * Đặt thuộc tính (Name) cho các control như sau, gán sự kiện tương ứng
