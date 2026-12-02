@@ -78,7 +78,7 @@ Dự án được chia cho **3 thành viên**, bám sát 10 bảng trong `Databa
 
 **Công việc đảm nhận:**
 - Xây dựng trọn bộ CRUD, tìm kiếm và kiểm tra ràng buộc khóa ngoại trước khi xóa cho 3 phân hệ: **Danh mục**, **Sản phẩm** và **Nhà cung cấp**.
-- Xây dựng helper dựng control giao diện dùng chung cho các màn hình quản lý (`ManagementFormControls.cs`).
+- Thiết kế giao diện kéo thả chuẩn WinForms Designer (`.Designer.cs`) cho 3 Form phụ trách.
 
 | Form | Thư mục / Namespace | Bảng DB thao tác | Nghiệp vụ chính |
 | :--- | :--- | :--- | :--- |
@@ -91,10 +91,9 @@ Dự án được chia cho **3 thành viên**, bám sát 10 bảng trong `Databa
 - **DAL:** `ComputerStore.DAL/Repositories/DanhMucDAL.cs`, `ComputerStore.DAL/Repositories/SanPhamDAL.cs`, `ComputerStore.DAL/Repositories/NhaCungCapDAL.cs`.
 - **BLL:** `ComputerStore.BLL/Services/DanhMucBLL.cs`, `ComputerStore.BLL/Services/SanPhamBLL.cs`, `ComputerStore.BLL/Services/NhaCungCapBLL.cs`.
 - **GUI:**
-  - `ComputerStore.GUI/Forms/Products/FrmDanhMuc.cs`, `FrmDanhMuc.resx`
-  - `ComputerStore.GUI/Forms/Products/FrmSanPham.cs`, `FrmSanPham.resx`
-  - `ComputerStore.GUI/Forms/Suppliers/FrmNhaCungCap.cs`, `FrmNhaCungCap.resx`
-  - `ComputerStore.GUI/Helpers/ManagementFormControls.cs`
+  - `ComputerStore.GUI/Forms/Products/FrmDanhMuc.cs`, `FrmDanhMuc.Designer.cs`, `FrmDanhMuc.resx`
+  - `ComputerStore.GUI/Forms/Products/FrmSanPham.cs`, `FrmSanPham.Designer.cs`, `FrmSanPham.resx`
+  - `ComputerStore.GUI/Forms/Suppliers/FrmNhaCungCap.cs`, `FrmNhaCungCap.Designer.cs`, `FrmNhaCungCap.resx`
 
 ---
 
@@ -161,11 +160,14 @@ computer-store-management/
 │   │   │   └── FrmNhanVien.resx
 │   │   ├── Products/
 │   │   │   ├── FrmSanPham.cs
+│   │   │   ├── FrmSanPham.Designer.cs
 │   │   │   ├── FrmSanPham.resx
 │   │   │   ├── FrmDanhMuc.cs
+│   │   │   ├── FrmDanhMuc.Designer.cs
 │   │   │   └── FrmDanhMuc.resx
 │   │   ├── Suppliers/
 │   │   │   ├── FrmNhaCungCap.cs
+│   │   │   ├── FrmNhaCungCap.Designer.cs
 │   │   │   └── FrmNhaCungCap.resx
 │   │   ├── Customers/
 │   │   │   ├── FrmKhachHang.cs
@@ -179,7 +181,6 @@ computer-store-management/
 │   │       ├── FrmBanHang.Designer.cs
 │   │       └── FrmBanHang.resx
 │   ├── Helpers/
-│   │   └── ManagementFormControls.cs
 │   ├── Resources/
 │   └── Program.cs
 │
@@ -228,6 +229,9 @@ computer-store-management/
 │   ├── SampleData.sql               # dữ liệu mẫu (6 danh mục, 20 sản phẩm, 2 tài khoản mẫu)
 │   ├── ComputerStore.mwb            # mô hình MySQL Workbench (ERD) gốc
 │   └── ComputerStore-Database-README.md
+│
+├── docs/
+│   └── huong_dan_trien_khai_TV1_A_den_Z.md
 │
 └── README.md
 ```
