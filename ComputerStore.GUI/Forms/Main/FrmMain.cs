@@ -11,6 +11,8 @@ namespace ComputerStore.GUI.Forms.Main
     {
         private readonly TaiKhoanDTO currentAccount;
         private readonly NhanVienDTO? currentEmployee;
+        private Form? activeForm;
+        private Button? activeButton;
 
         public bool IsLogout { get; private set; }
 
@@ -20,50 +22,6 @@ namespace ComputerStore.GUI.Forms.Main
             currentEmployee = employee;
             InitializeComponent();
         }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panel2_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void panel3_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void lblThongTinPhien_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pnlHome_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        /* =====================================================================
-         * HƯỚNG DẪN NỐI LẠI SAU KHI KÉO THẢ UI (Visual Studio Designer):
-         * Đặt thuộc tính (Name) cho các control như sau, gán sự kiện tương ứng
-         * rồi bỏ comment khối code bên dưới:
-         *   - Panel  : pnlContent (vùng chứa Form con), pnlHome (màn hình chào mừng)
-         *   - Label  : lblUserInfo, lblThongTinPhien
-         *   - Button : btnTrangChu, btnBanHang, btnNhapHang, btnKhachHang,
-         *              btnSanPham, btnDanhMuc, btnNhaCungCap, btnNhanVien, btnDangXuat
-         *   - Form   : FrmMain -> Load: FrmMain_Load
-         * =====================================================================
-
-        private Form? activeForm;
-        private Button? activeButton;
 
         private void FrmMain_Load(object? sender, EventArgs e)
         {
@@ -201,6 +159,10 @@ namespace ComputerStore.GUI.Forms.Main
             CloseActiveForm();
             base.OnFormClosed(e);
         }
-        */
+
+        private void lblHuongDan_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

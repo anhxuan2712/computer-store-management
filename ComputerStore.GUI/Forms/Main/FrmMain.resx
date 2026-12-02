@@ -112,21 +112,22 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="lblThongTinPhien.Text" xml:space="preserve">
-    <value>HƯỚNG DẪN SỬ DỤNG PHẦN MỀM
+  <data name="lblHuongDan.Text" xml:space="preserve">
+    <value>1. Bán hàng: Chọn khách hàng (hoặc để Khách lẻ), thêm sản phẩm vào giỏ, nhập tiền khách đưa và bấm Thanh toán. Tồn kho sẽ tự động trừ sau khi thanh toán thành công.
 
-1. Bán hàng: Chọn khách hàng (hoặc để Khách lẻ), thêm sản phẩm vào giỏ, nhập tiền khách đưa và bấm Thanh toán. Tồn kho sẽ tự động trừ sau khi thanh toán thành công.
 2. Nhập hàng: Chọn nhà cung cấp, thêm sản phẩm kèm số lượng và đơn giá nhập, bấm Xác nhận nhập để lưu phiếu và tự động cộng tồn kho.
+
 3. Khách hàng: Thêm mới, chỉnh sửa, xóa và tìm kiếm thông tin khách hàng.
+
 4. Sản phẩm / Danh mục / Nhà cung cấp: Quản lý hàng hóa, giá nhập - giá bán, phân loại danh mục và đối tác cung cấp.
+
 5. Nhân viên (chỉ dành cho Quản trị viên): Quản lý hồ sơ nhân viên và cấp, cập nhật hoặc khóa tài khoản đăng nhập.
-6. Đăng xuất: Nhấn nút Đăng xuất ở góc trên bên phải để chuyển đổi tài khoản an toàn.
-]
-</value>
+
+6. Đăng xuất: Nhấn nút Đăng xuất ở góc trên bên phải để chuyển đổi tài khoản an toàn.</value>
   </data>
 </root>

@@ -35,8 +35,8 @@ namespace ComputerStore.GUI.Forms.Main
             label1 = new Label();
             panel2 = new Panel();
             btnNhanVien = new Button();
-            btnDanhMuc = new Button();
             btnNhaCungCap = new Button();
+            btnDanhMuc = new Button();
             btnSanPham = new Button();
             btnKhachHang = new Button();
             btnNhapHang = new Button();
@@ -44,11 +44,15 @@ namespace ComputerStore.GUI.Forms.Main
             btnTrangChu = new Button();
             pnlContent = new Panel();
             pnlHome = new Panel();
+            grpHuongDan = new GroupBox();
+            lblHuongDan = new Label();
             lblThongTinPhien = new Label();
+            lblChaoMung = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             pnlContent.SuspendLayout();
             pnlHome.SuspendLayout();
+            grpHuongDan.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
@@ -59,40 +63,43 @@ namespace ComputerStore.GUI.Forms.Main
             panel1.Controls.Add(label1);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
+            panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1463, 60);
+            panel1.Size = new Size(1463, 80);
             panel1.TabIndex = 0;
             // 
             // btnDangXuat
             // 
             btnDangXuat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnDangXuat.Location = new Point(919, 18);
+            btnDangXuat.Location = new Point(1331, 19);
+            btnDangXuat.Margin = new Padding(3, 4, 3, 4);
             btnDangXuat.Name = "btnDangXuat";
-            btnDangXuat.Size = new Size(95, 32);
+            btnDangXuat.Size = new Size(109, 43);
             btnDangXuat.TabIndex = 2;
             btnDangXuat.Text = "Đăng xuất";
             btnDangXuat.UseVisualStyleBackColor = true;
-            btnDangXuat.Click += button1_Click;
+            btnDangXuat.Click += btnDangXuat_Click;
             // 
             // lblUserInfo
             // 
             lblUserInfo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblUserInfo.AutoSize = true;
+            lblUserInfo.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblUserInfo.ForeColor = Color.White;
-            lblUserInfo.Location = new Point(800, 22);
+            lblUserInfo.Location = new Point(783, 24);
             lblUserInfo.Name = "lblUserInfo";
-            lblUserInfo.Size = new Size(50, 20);
+            lblUserInfo.Size = new Size(531, 32);
             lblUserInfo.TabIndex = 1;
-            lblUserInfo.Text = "label2";
+            lblUserInfo.Text = "Xin chào:";
+            lblUserInfo.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Font = new Font("Segoe UI", 12.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.White;
-            label1.Location = new Point(12, 15);
+            label1.Location = new Point(18, 23);
             label1.Name = "label1";
-            label1.Size = new Size(315, 28);
+            label1.Size = new Size(334, 30);
             label1.TabIndex = 0;
             label1.Text = "QUẢN LÝ CỬA HÀNG MÁY TÍNH";
             // 
@@ -100,156 +107,218 @@ namespace ComputerStore.GUI.Forms.Main
             // 
             panel2.BackColor = Color.FromArgb(240, 244, 248);
             panel2.Controls.Add(btnNhanVien);
-            panel2.Controls.Add(btnDanhMuc);
             panel2.Controls.Add(btnNhaCungCap);
+            panel2.Controls.Add(btnDanhMuc);
             panel2.Controls.Add(btnSanPham);
             panel2.Controls.Add(btnKhachHang);
             panel2.Controls.Add(btnNhapHang);
             panel2.Controls.Add(btnBanHang);
             panel2.Controls.Add(btnTrangChu);
             panel2.Dock = DockStyle.Left;
-            panel2.Location = new Point(0, 60);
+            panel2.Location = new Point(0, 80);
+            panel2.Margin = new Padding(3, 4, 3, 4);
             panel2.Name = "panel2";
-            panel2.Size = new Size(200, 953);
+            panel2.Size = new Size(229, 933);
             panel2.TabIndex = 1;
-            panel2.Paint += panel2_Paint;
             // 
             // btnNhanVien
             // 
             btnNhanVien.FlatAppearance.BorderSize = 0;
             btnNhanVien.FlatStyle = FlatStyle.Flat;
-            btnNhanVien.Location = new Point(12, 333);
+            btnNhanVien.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnNhanVien.Location = new Point(9, 464);
+            btnNhanVien.Margin = new Padding(3, 4, 3, 4);
             btnNhanVien.Name = "btnNhanVien";
-            btnNhanVien.Size = new Size(184, 42);
-            btnNhanVien.TabIndex = 5;
+            btnNhanVien.Padding = new Padding(11, 0, 0, 0);
+            btnNhanVien.Size = new Size(210, 56);
+            btnNhanVien.TabIndex = 7;
             btnNhanVien.Text = "Nhân viên";
             btnNhanVien.TextAlign = ContentAlignment.MiddleLeft;
             btnNhanVien.UseVisualStyleBackColor = true;
-            btnNhanVien.Click += this.button8_Click;
-            // 
-            // btnDanhMuc
-            // 
-            btnDanhMuc.FlatAppearance.BorderSize = 0;
-            btnDanhMuc.FlatStyle = FlatStyle.Flat;
-            btnDanhMuc.Location = new Point(12, 249);
-            btnDanhMuc.Name = "btnDanhMuc";
-            btnDanhMuc.Size = new Size(184, 42);
-            btnDanhMuc.TabIndex = 2;
-            btnDanhMuc.Text = "Danh mục";
-            btnDanhMuc.TextAlign = ContentAlignment.MiddleLeft;
-            btnDanhMuc.UseVisualStyleBackColor = true;
-            btnDanhMuc.Click += this.button6_Click;
+            btnNhanVien.Click += btnNhanVien_Click;
             // 
             // btnNhaCungCap
             // 
             btnNhaCungCap.FlatAppearance.BorderSize = 0;
             btnNhaCungCap.FlatStyle = FlatStyle.Flat;
-            btnNhaCungCap.Location = new Point(12, 285);
+            btnNhaCungCap.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnNhaCungCap.Location = new Point(9, 400);
+            btnNhaCungCap.Margin = new Padding(3, 4, 3, 4);
             btnNhaCungCap.Name = "btnNhaCungCap";
-            btnNhaCungCap.Size = new Size(184, 42);
-            btnNhaCungCap.TabIndex = 3;
+            btnNhaCungCap.Padding = new Padding(11, 0, 0, 0);
+            btnNhaCungCap.Size = new Size(210, 56);
+            btnNhaCungCap.TabIndex = 6;
             btnNhaCungCap.Text = "Nhà cung cấp";
             btnNhaCungCap.TextAlign = ContentAlignment.MiddleLeft;
             btnNhaCungCap.UseVisualStyleBackColor = true;
-            btnNhaCungCap.Click += this.button7_Click;
+            btnNhaCungCap.Click += btnNhaCungCap_Click;
+            // 
+            // btnDanhMuc
+            // 
+            btnDanhMuc.FlatAppearance.BorderSize = 0;
+            btnDanhMuc.FlatStyle = FlatStyle.Flat;
+            btnDanhMuc.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnDanhMuc.Location = new Point(9, 336);
+            btnDanhMuc.Margin = new Padding(3, 4, 3, 4);
+            btnDanhMuc.Name = "btnDanhMuc";
+            btnDanhMuc.Padding = new Padding(11, 0, 0, 0);
+            btnDanhMuc.Size = new Size(210, 56);
+            btnDanhMuc.TabIndex = 5;
+            btnDanhMuc.Text = "Danh mục";
+            btnDanhMuc.TextAlign = ContentAlignment.MiddleLeft;
+            btnDanhMuc.UseVisualStyleBackColor = true;
+            btnDanhMuc.Click += btnDanhMuc_Click;
             // 
             // btnSanPham
             // 
             btnSanPham.FlatAppearance.BorderSize = 0;
             btnSanPham.FlatStyle = FlatStyle.Flat;
-            btnSanPham.Location = new Point(12, 201);
+            btnSanPham.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSanPham.Location = new Point(9, 272);
+            btnSanPham.Margin = new Padding(3, 4, 3, 4);
             btnSanPham.Name = "btnSanPham";
-            btnSanPham.Size = new Size(184, 42);
+            btnSanPham.Padding = new Padding(11, 0, 0, 0);
+            btnSanPham.Size = new Size(210, 56);
             btnSanPham.TabIndex = 4;
             btnSanPham.Text = "Sản phẩm";
             btnSanPham.TextAlign = ContentAlignment.MiddleLeft;
             btnSanPham.UseVisualStyleBackColor = true;
-            btnSanPham.Click += this.button5_Click;
+            btnSanPham.Click += btnSanPham_Click;
             // 
             // btnKhachHang
             // 
             btnKhachHang.FlatAppearance.BorderSize = 0;
             btnKhachHang.FlatStyle = FlatStyle.Flat;
-            btnKhachHang.Location = new Point(12, 153);
+            btnKhachHang.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnKhachHang.Location = new Point(9, 208);
+            btnKhachHang.Margin = new Padding(3, 4, 3, 4);
             btnKhachHang.Name = "btnKhachHang";
-            btnKhachHang.Size = new Size(184, 42);
+            btnKhachHang.Padding = new Padding(11, 0, 0, 0);
+            btnKhachHang.Size = new Size(210, 56);
             btnKhachHang.TabIndex = 3;
             btnKhachHang.Text = "Khách hàng";
             btnKhachHang.TextAlign = ContentAlignment.MiddleLeft;
             btnKhachHang.UseVisualStyleBackColor = true;
-            btnKhachHang.Click += this.button4_Click;
+            btnKhachHang.Click += btnKhachHang_Click;
             // 
             // btnNhapHang
             // 
             btnNhapHang.FlatAppearance.BorderSize = 0;
             btnNhapHang.FlatStyle = FlatStyle.Flat;
-            btnNhapHang.Location = new Point(12, 99);
+            btnNhapHang.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnNhapHang.Location = new Point(9, 144);
+            btnNhapHang.Margin = new Padding(3, 4, 3, 4);
             btnNhapHang.Name = "btnNhapHang";
-            btnNhapHang.Size = new Size(184, 42);
+            btnNhapHang.Padding = new Padding(11, 0, 0, 0);
+            btnNhapHang.Size = new Size(210, 56);
             btnNhapHang.TabIndex = 2;
             btnNhapHang.Text = "Nhập hàng";
             btnNhapHang.TextAlign = ContentAlignment.MiddleLeft;
             btnNhapHang.UseVisualStyleBackColor = true;
-            btnNhapHang.Click += this.button3_Click;
+            btnNhapHang.Click += btnNhapHang_Click;
             // 
             // btnBanHang
             // 
             btnBanHang.FlatAppearance.BorderSize = 0;
             btnBanHang.FlatStyle = FlatStyle.Flat;
-            btnBanHang.Location = new Point(12, 51);
+            btnBanHang.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnBanHang.Location = new Point(9, 80);
+            btnBanHang.Margin = new Padding(3, 4, 3, 4);
             btnBanHang.Name = "btnBanHang";
-            btnBanHang.Size = new Size(184, 42);
+            btnBanHang.Padding = new Padding(11, 0, 0, 0);
+            btnBanHang.Size = new Size(210, 56);
             btnBanHang.TabIndex = 1;
             btnBanHang.Text = "Bán hàng";
             btnBanHang.TextAlign = ContentAlignment.MiddleLeft;
             btnBanHang.UseVisualStyleBackColor = true;
-            btnBanHang.Click += this.button2_Click;
+            btnBanHang.Click += btnBanHang_Click;
             // 
             // btnTrangChu
             // 
             btnTrangChu.FlatAppearance.BorderSize = 0;
             btnTrangChu.FlatStyle = FlatStyle.Flat;
-            btnTrangChu.Location = new Point(12, 3);
+            btnTrangChu.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnTrangChu.Location = new Point(9, 16);
+            btnTrangChu.Margin = new Padding(3, 4, 3, 4);
             btnTrangChu.Name = "btnTrangChu";
-            btnTrangChu.Size = new Size(184, 42);
+            btnTrangChu.Padding = new Padding(11, 0, 0, 0);
+            btnTrangChu.Size = new Size(210, 56);
             btnTrangChu.TabIndex = 0;
             btnTrangChu.Text = "Trang chủ";
             btnTrangChu.TextAlign = ContentAlignment.MiddleLeft;
             btnTrangChu.UseVisualStyleBackColor = true;
-            btnTrangChu.Click += this.button1_Click_1;
+            btnTrangChu.Click += btnTrangChu_Click;
             // 
             // pnlContent
             // 
             pnlContent.Controls.Add(pnlHome);
             pnlContent.Dock = DockStyle.Fill;
-            pnlContent.Location = new Point(200, 60);
+            pnlContent.Location = new Point(229, 80);
+            pnlContent.Margin = new Padding(3, 4, 3, 4);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1263, 953);
+            pnlContent.Size = new Size(1234, 933);
             pnlContent.TabIndex = 2;
-            pnlContent.Paint += panel3_Paint;
             // 
             // pnlHome
             // 
+            pnlHome.BackColor = Color.White;
+            pnlHome.Controls.Add(grpHuongDan);
             pnlHome.Controls.Add(lblThongTinPhien);
+            pnlHome.Controls.Add(lblChaoMung);
             pnlHome.Dock = DockStyle.Fill;
             pnlHome.Location = new Point(0, 0);
+            pnlHome.Margin = new Padding(3, 4, 3, 4);
             pnlHome.Name = "pnlHome";
-            pnlHome.Size = new Size(1263, 953);
+            pnlHome.Size = new Size(1234, 933);
             pnlHome.TabIndex = 0;
-            pnlHome.Paint += pnlHome_Paint;
+            // 
+            // grpHuongDan
+            // 
+            grpHuongDan.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            grpHuongDan.Controls.Add(lblHuongDan);
+            grpHuongDan.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            grpHuongDan.Location = new Point(39, 149);
+            grpHuongDan.Margin = new Padding(3, 4, 3, 4);
+            grpHuongDan.Name = "grpHuongDan";
+            grpHuongDan.Padding = new Padding(3, 4, 3, 4);
+            grpHuongDan.Size = new Size(1154, 427);
+            grpHuongDan.TabIndex = 2;
+            grpHuongDan.TabStop = false;
+            grpHuongDan.Text = "Hướng dẫn sử dụng phần mềm";
+            // 
+            // lblHuongDan
+            // 
+            lblHuongDan.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lblHuongDan.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblHuongDan.ForeColor = Color.FromArgb(30, 41, 59);
+            lblHuongDan.Location = new Point(6, 48);
+            lblHuongDan.Name = "lblHuongDan";
+            lblHuongDan.Size = new Size(1113, 360);
+            lblHuongDan.TabIndex = 0;
+            lblHuongDan.Text = resources.GetString("lblHuongDan.Text");
+            lblHuongDan.Click += lblHuongDan_Click;
             // 
             // lblThongTinPhien
             // 
             lblThongTinPhien.AutoSize = true;
-            lblThongTinPhien.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblThongTinPhien.ForeColor = Color.FromArgb(31, 78, 121);
-            lblThongTinPhien.Location = new Point(-466, 201);
+            lblThongTinPhien.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblThongTinPhien.ForeColor = Color.FromArgb(71, 85, 105);
+            lblThongTinPhien.Location = new Point(39, 97);
             lblThongTinPhien.Name = "lblThongTinPhien";
-            lblThongTinPhien.Size = new Size(2283, 342);
-            lblThongTinPhien.TabIndex = 0;
-            lblThongTinPhien.Text = resources.GetString("lblThongTinPhien.Text");
-            lblThongTinPhien.TextAlign = ContentAlignment.MiddleCenter;
-            lblThongTinPhien.Click += lblThongTinPhien_Click;
+            lblThongTinPhien.Size = new Size(220, 23);
+            lblThongTinPhien.TabIndex = 1;
+            lblThongTinPhien.Text = "Thông tin phiên đăng nhập";
+            // 
+            // lblChaoMung
+            // 
+            lblChaoMung.AutoSize = true;
+            lblChaoMung.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblChaoMung.ForeColor = Color.FromArgb(31, 78, 121);
+            lblChaoMung.Location = new Point(39, 47);
+            lblChaoMung.Name = "lblChaoMung";
+            lblChaoMung.Size = new Size(570, 37);
+            lblChaoMung.TabIndex = 0;
+            lblChaoMung.Text = "HỆ THỐNG QUẢN LÝ CỬA HÀNG MÁY TÍNH";
             // 
             // FrmMain
             // 
@@ -264,12 +333,14 @@ namespace ComputerStore.GUI.Forms.Main
             Name = "FrmMain";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý cửa hàng máy tính";
+            Load += FrmMain_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
             pnlContent.ResumeLayout(false);
             pnlHome.ResumeLayout(false);
             pnlHome.PerformLayout();
+            grpHuongDan.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -290,6 +361,9 @@ namespace ComputerStore.GUI.Forms.Main
         private Button btnTrangChu;
         private Panel pnlContent;
         private Panel pnlHome;
+        private Label lblChaoMung;
         private Label lblThongTinPhien;
+        private GroupBox grpHuongDan;
+        private Label lblHuongDan;
     }
 }
