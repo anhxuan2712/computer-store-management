@@ -61,9 +61,5 @@ namespace ComputerStore.GUI.Forms.Authentication
             DialogResult = DialogResult.Cancel;
             Close();
         }
-
-        private void label1_Click(object? sender, EventArgs e)
-        {
-        }
     }
 }

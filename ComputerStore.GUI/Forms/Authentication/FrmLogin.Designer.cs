@@ -49,7 +49,6 @@ namespace ComputerStore.GUI.Forms.Authentication
             label1.Size = new Size(246, 31);
             label1.TabIndex = 0;
             label1.Text = "Đăng Nhập Hệ Thống";
-            label1.Click += label1_Click;
             // 
             // groupBox1
             // 
@@ -60,7 +59,7 @@ namespace ComputerStore.GUI.Forms.Authentication
             groupBox1.Controls.Add(label2);
             groupBox1.Location = new Point(31, 89);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(461, 230);
+            groupBox1.Size = new Size(461, 217);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin đăng nhập";
@@ -112,17 +111,17 @@ namespace ComputerStore.GUI.Forms.Authentication
             // 
             // btnDangNhap
             // 
-            btnDangNhap.Location = new Point(255, 343);
+            btnDangNhap.Location = new Point(256, 332);
             btnDangNhap.Name = "btnDangNhap";
             btnDangNhap.Size = new Size(110, 34);
             btnDangNhap.TabIndex = 2;
             btnDangNhap.Text = "Đăng nhập";
             btnDangNhap.UseVisualStyleBackColor = true;
-            btnDangNhap.Click += btnThoat_Click;
+            btnDangNhap.Click += btnDangNhap_Click;
             // 
             // btnThoat
             // 
-            btnThoat.Location = new Point(383, 343);
+            btnThoat.Location = new Point(384, 332);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(95, 34);
             btnThoat.TabIndex = 3;
@@ -136,7 +135,7 @@ namespace ComputerStore.GUI.Forms.Authentication
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnThoat;
-            ClientSize = new Size(526, 453);
+            ClientSize = new Size(526, 402);
             Controls.Add(btnThoat);
             Controls.Add(btnDangNhap);
             Controls.Add(groupBox1);
@@ -148,6 +147,7 @@ namespace ComputerStore.GUI.Forms.Authentication
             Name = "FrmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Đăng nhập hệ thống";
+            Load += FrmLogin_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ResumeLayout(false);
