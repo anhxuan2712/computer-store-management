@@ -122,16 +122,16 @@ namespace ComputerStore.GUI.Forms.Transactions
             txtGhiChu.TabIndex = 3;
             // 
             // lblNhanVien
-            //
+            // 
             lblNhanVien.AutoSize = true;
             lblNhanVien.Location = new Point(17, 84);
             lblNhanVien.Name = "lblNhanVien";
-            lblNhanVien.Size = new Size(79, 20);
+            lblNhanVien.Size = new Size(78, 20);
             lblNhanVien.TabIndex = 5;
             lblNhanVien.Text = "Nhân viên:";
-            //
+            // 
             // txtNhanVien
-            //
+            // 
             txtNhanVien.Location = new Point(114, 81);
             txtNhanVien.Margin = new Padding(3, 4, 3, 4);
             txtNhanVien.Name = "txtNhanVien";
@@ -139,18 +139,18 @@ namespace ComputerStore.GUI.Forms.Transactions
             txtNhanVien.Size = new Size(407, 27);
             txtNhanVien.TabIndex = 6;
             txtNhanVien.TabStop = false;
-            //
+            // 
             // lblNgayLap
-            //
+            // 
             lblNgayLap.AutoSize = true;
             lblNgayLap.Location = new Point(543, 84);
             lblNgayLap.Name = "lblNgayLap";
-            lblNgayLap.Size = new Size(71, 20);
+            lblNgayLap.Size = new Size(72, 20);
             lblNgayLap.TabIndex = 7;
             lblNgayLap.Text = "Ngày lập:";
-            //
+            // 
             // txtNgayLap
-            //
+            // 
             txtNgayLap.Location = new Point(612, 81);
             txtNgayLap.Margin = new Padding(3, 4, 3, 4);
             txtNgayLap.Name = "txtNgayLap";
@@ -158,9 +158,9 @@ namespace ComputerStore.GUI.Forms.Transactions
             txtNgayLap.Size = new Size(348, 27);
             txtNgayLap.TabIndex = 8;
             txtNgayLap.TabStop = false;
-            //
+            // 
             // grpSanPham
-            //
+            // 
             grpSanPham.Controls.Add(lblSanPham);
             grpSanPham.Controls.Add(cboSanPham);
             grpSanPham.Controls.Add(lblGiaBan);
@@ -209,7 +209,7 @@ namespace ComputerStore.GUI.Forms.Transactions
             // lblTonKho
             // 
             lblTonKho.AutoSize = true;
-            lblTonKho.ForeColor = Color.DimGray;
+            lblTonKho.ForeColor = Color.Black;
             lblTonKho.Location = new Point(823, 39);
             lblTonKho.Name = "lblTonKho";
             lblTonKho.Size = new Size(75, 20);
@@ -287,17 +287,17 @@ namespace ComputerStore.GUI.Forms.Transactions
             pnlThanhToan.Controls.Add(lblTienThoi);
             pnlThanhToan.Controls.Add(btnThanhToan);
             pnlThanhToan.Controls.Add(btnHuy);
-            pnlThanhToan.Location = new Point(14, 621);
+            pnlThanhToan.Location = new Point(14, 631);
             pnlThanhToan.Margin = new Padding(3, 4, 3, 4);
             pnlThanhToan.Name = "pnlThanhToan";
-            pnlThanhToan.Size = new Size(983, 113);
+            pnlThanhToan.Size = new Size(983, 103);
             pnlThanhToan.TabIndex = 10;
             // 
             // lblTongTienText
             // 
             lblTongTienText.AutoSize = true;
             lblTongTienText.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            lblTongTienText.Location = new Point(0, 11);
+            lblTongTienText.Location = new Point(17, 11);
             lblTongTienText.Name = "lblTongTienText";
             lblTongTienText.Size = new Size(103, 25);
             lblTongTienText.TabIndex = 0;
@@ -317,7 +317,7 @@ namespace ComputerStore.GUI.Forms.Transactions
             // lblTienKhachDua
             // 
             lblTienKhachDua.AutoSize = true;
-            lblTienKhachDua.Location = new Point(0, 60);
+            lblTienKhachDua.Location = new Point(17, 60);
             lblTienKhachDua.Name = "lblTienKhachDua";
             lblTienKhachDua.Size = new Size(112, 20);
             lblTienKhachDua.TabIndex = 2;
@@ -326,7 +326,7 @@ namespace ComputerStore.GUI.Forms.Transactions
             // numTienKhachDua
             // 
             numTienKhachDua.Increment = new decimal(new int[] { 10000, 0, 0, 0 });
-            numTienKhachDua.Location = new Point(137, 56);
+            numTienKhachDua.Location = new Point(137, 58);
             numTienKhachDua.Margin = new Padding(3, 4, 3, 4);
             numTienKhachDua.Maximum = new decimal(new int[] { 1215752192, 23, 0, 0 });
             numTienKhachDua.Name = "numTienKhachDua";
@@ -357,7 +357,7 @@ namespace ComputerStore.GUI.Forms.Transactions
             // btnThanhToan
             // 
             btnThanhToan.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnThanhToan.Location = new Point(709, 47);
+            btnThanhToan.Location = new Point(681, 35);
             btnThanhToan.Margin = new Padding(3, 4, 3, 4);
             btnThanhToan.Name = "btnThanhToan";
             btnThanhToan.Size = new Size(160, 48);
@@ -369,10 +369,10 @@ namespace ComputerStore.GUI.Forms.Transactions
             // btnHuy
             // 
             btnHuy.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnHuy.Location = new Point(880, 47);
+            btnHuy.Location = new Point(852, 35);
             btnHuy.Margin = new Padding(3, 4, 3, 4);
             btnHuy.Name = "btnHuy";
-            btnHuy.Size = new Size(103, 48);
+            btnHuy.Size = new Size(108, 48);
             btnHuy.TabIndex = 13;
             btnHuy.Text = "Hủy";
             btnHuy.UseVisualStyleBackColor = true;
