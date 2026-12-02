@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="860" viewBox="0 0 1360 860">
+  <defs>
+	<style>
+	  .ui { font-family: "Segoe UI", Arial, sans-serif; fill: #202124; }
+	  .small { font-size: 14px; }
+	  .label { font-size: 14px; font-weight: 600; }
+	  .title { font-size: 25px; font-weight: 600; }
+	  .muted { fill: #64748b; font-size: 13px; }
+	  .button { font-size: 14px; font-weight: 600; }
+	</style>
+  </defs>
+  <rect width="1360" height="860" fill="#eef2f7"/>
+  <rect x="12" y="12" width="1336" height="836" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="12" y="12" width="1336" height="54" rx="8" fill="#f8fafc"/>
+  <path d="M12 66H1348" stroke="#d8dee8"/>
+  <text class="ui" x="34" y="47" font-size="17" font-weight="600">Computer Store Management</text>
+  <text class="ui muted" x="1280" y="46" text-anchor="end">Quản lý sản phẩm</text>
+
+  <text class="ui title" x="36" y="112">QUẢN LÝ SẢN PHẨM</text>
+  <text class="ui muted" x="36" y="139">Thêm, cập nhật, tìm kiếm và theo dõi tồn kho sản phẩm</text>
+
+  <rect x="30" y="160" width="1300" height="74" rx="7" fill="#f8fafc" stroke="#dbe2ea"/>
+  <text class="ui label" x="49" y="190">Tìm kiếm</text>
+  <rect x="125" y="174" width="365" height="40" rx="5" fill="#ffffff" stroke="#b8c2cf"/>
+  <text class="ui muted" x="140" y="199">Nhập tên sản phẩm hoặc mã...</text>
+  <rect x="504" y="174" width="112" height="40" rx="5" fill="#2563eb"/>
+  <text x="560" y="199" text-anchor="middle" fill="#fff" class="ui button">Tìm kiếm</text>
+  <rect x="628" y="174" width="112" height="40" rx="5" fill="#fff" stroke="#aeb9c7"/>
+  <text x="684" y="199" text-anchor="middle" class="ui button">Tải lại</text>
+
+  <rect x="30" y="250" width="1300" height="260" rx="7" fill="#ffffff" stroke="#dbe2ea"/>
+  <text class="ui" x="50" y="281" font-size="17" font-weight="600">Thông tin sản phẩm</text>
+  <text class="ui muted" x="1298" y="281" text-anchor="end">* Trường bắt buộc</text>
+
+  <text class="ui label" x="52" y="320">Tên sản phẩm *</text>
+  <rect x="52" y="332" width="370" height="40" rx="4" fill="#fff" stroke="#b8c2cf"/>
+  <text class="ui small" x="64" y="357">Laptop Dell Inspiron 15</text>
+
+  <text class="ui label" x="445" y="320">Danh mục *</text>
+  <rect x="445" y="332" width="240" height="40" rx="4" fill="#fff" stroke="#b8c2cf"/>
+  <text class="ui small" x="458" y="357">Laptop</text>
+  <path d="M664 348l8 0-4 5z" fill="#475569"/>
+
+  <text class="ui label" x="708" y="320">Đơn vị tính *</text>
+  <rect x="708" y="332" width="155" height="40" rx="4" fill="#fff" stroke="#b8c2cf"/>
+  <text class="ui small" x="720" y="357">Cái</text>
+
+  <text class="ui label" x="886" y="320">Giá nhập *</text>
+  <rect x="886" y="332" width="190" height="40" rx="4" fill="#fff" stroke="#b8c2cf"/>
+  <text class="ui small" x="900" y="357">12000000</text>
+  <text class="ui muted" x="1034" y="357">VNĐ</text>
+
+  <text class="ui label" x="1099" y="320">Giá bán *</text>
+  <rect x="1099" y="332" width="205" height="40" rx="4" fill="#fff" stroke="#b8c2cf"/>
+  <text class="ui small" x="1112" y="357">14500000</text>
+  <text class="ui muted" x="1260" y="357">VNĐ</text>
+
+  <text class="ui label" x="52" y="406">Trạng thái</text>
+  <rect x="52" y="418" width="235" height="40" rx="4" fill="#fff" stroke="#b8c2cf"/>
+  <text class="ui small" x="65" y="443">Hoạt động</text>
+  <path d="M265 434l8 0-4 5z" fill="#475569"/>
+
+  <text class="ui label" x="310" y="406">Mô tả</text>
+  <rect x="310" y="418" width="994" height="40" rx="4" fill="#fff" stroke="#b8c2cf"/>
+  <text class="ui muted" x="324" y="443">Mô tả sản phẩm (không bắt buộc)</text>
+
+  <rect x="52" y="469" width="118" height="32" rx="5" fill="#2563eb"/>
+  <text x="111" y="490" text-anchor="middle" class="ui button" fill="#fff">Thêm mới</text>
+  <rect x="182" y="469" width="118" height="32" rx="5" fill="#0f766e"/>
+  <text x="241" y="490" text-anchor="middle" class="ui button" fill="#fff">Cập nhật</text>
+  <rect x="312" y="469" width="100" height="32" rx="5" fill="#fff" stroke="#dc2626"/>
+  <text x="362" y="490" text-anchor="middle" class="ui button" fill="#b91c1c">Xóa</text>
+  <rect x="424" y="469" width="118" height="32" rx="5" fill="#fff" stroke="#aeb9c7"/>
+  <text x="483" y="490" text-anchor="middle" class="ui button">Làm mới</text>
+
+  <text class="ui" x="36" y="550" font-size="17" font-weight="600">Danh sách sản phẩm</text>
+  <text class="ui muted" x="1324" y="550" text-anchor="end">Chọn một dòng để sửa hoặc xóa</text>
+  <rect x="30" y="566" width="1300" height="238" rx="5" fill="#fff" stroke="#b8c2cf"/>
+  <rect x="31" y="567" width="1298" height="40" fill="#eaf1fb"/>
+  <path d="M31 607H1329M31 646H1329M31 685H1329M31 724H1329M31 763H1329" stroke="#d7dee8"/>
+  <path d="M105 567V804M430 567V804M520 567V804M655 567V804M790 567V804M930 567V804M1040 567V804M1160 567V804" stroke="#e1e6ed"/>
+  <g class="ui small" font-weight="600">
+	<text x="45" y="592">Mã SP</text><text x="119" y="592">Tên sản phẩm</text><text x="442" y="592">Mã DM</text><text x="532" y="592">Danh mục</text><text x="667" y="592">Đơn vị</text><text x="802" y="592">Giá nhập</text><text x="942" y="592">Giá bán</text><text x="1050" y="592">Tồn kho</text><text x="1172" y="592">Trạng thái</text>
+  </g>
+  <g class="ui small">
+	<text x="45" y="632">1</text><text x="119" y="632">Laptop Dell Inspiron 15</text><text x="442" y="632">DM01</text><text x="532" y="632">Laptop</text><text x="667" y="632">Cái</text><text x="802" y="632">12.000.000</text><text x="942" y="632">14.500.000</text><text x="1050" y="632">10</text><text x="1172" y="632">Hoạt động</text>
+	<text x="45" y="671">2</text><text x="119" y="671">Intel Core i5 12400F</text><text x="442" y="671">DM02</text><text x="532" y="671">CPU</text><text x="667" y="671">Cái</text><text x="802" y="671">2.500.000</text><text x="942" y="671">3.200.000</text><text x="1050" y="671">20</text><text x="1172" y="671">Hoạt động</text>
+	<text x="45" y="710">3</text><text x="119" y="710">Kingston Fury 16GB DDR4</text><text x="442" y="710">DM03</text><text x="532" y="710">RAM</text><text x="667" y="710">Thanh</text><text x="802" y="710">700.000</text><text x="942" y="710">950.000</text><text x="1050" y="710">30</text><text x="1172" y="710">Hoạt động</text>
+	<text x="45" y="749">4</text><text x="119" y="749">SSD Samsung 1TB</text><text x="442" y="749">DM04</text><text x="532" y="749">Ổ cứng</text><text x="667" y="749">Cái</text><text x="802" y="749">1.500.000</text><text x="942" y="749">1.900.000</text><text x="1050" y="749">15</text><text x="1172" y="749">Hoạt động</text>
+  </g>
+  <rect x="30" y="816" width="1300" height="20" rx="4" fill="#f8fafc"/>
+  <text class="ui muted" x="40" y="831">Gợi ý bố trí theo hướng dẫn; dữ liệu minh họa, không phải ảnh chụp ứng dụng.</text>
+</svg>

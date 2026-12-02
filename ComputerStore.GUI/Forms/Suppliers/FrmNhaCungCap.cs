@@ -5,70 +5,40 @@ namespace ComputerStore.GUI.Forms.Suppliers
 {
     public partial class FrmNhaCungCap : Form
     {
+        private readonly NhaCungCapBLL service = new();
+        private int? selectedId;
+
         public FrmNhaCungCap()
         {
             InitializeComponent();
         }
 
-        /* =====================================================================
-         * HƯỚNG DẪN NỐI LẠI SAU KHI KÉO THẢ UI (Visual Studio Designer):
-         * Đặt thuộc tính (Name) cho các control như sau, gán sự kiện tương ứng
-         * rồi bỏ comment khối code bên dưới:
-         *   - TextBox      : txtSearch, txtName (MaxLength=150), txtPhone (MaxLength=15),
-         *                    txtEmail (MaxLength=100), txtAddress (MaxLength=255)
-         *   - ComboBox     : cboStatus (DropDownStyle=DropDownList; Items: "Hoạt động", "Ngừng hoạt động")
-         *   - Button       : btnTimKiem    -> Click: BtnTimKiem_Click
-         *                    btnTaiLai     -> Click: BtnTaiLai_Click
-         *                    btnThem       -> Click: Add_Click
-         *                    btnSua        -> Click: Update_Click
-         *                    btnXoa        -> Click: Delete_Click
-         *                    btnLamMoi     -> Click: BtnLamMoi_Click
-         *   - DataGridView : grid          -> SelectionChanged: Grid_SelectionChanged
-         *   - Form         : FrmNhaCungCap -> Load: FrmNhaCungCap_Load
-         * =====================================================================
-
-        private readonly NhaCungCapBLL service = new();
-        private int? selectedId;
-
         private void FrmNhaCungCap_Load(object? sender, EventArgs e)
         {
-            cboStatus.Items.Clear();
-            cboStatus.Items.AddRange(new object[] { "Hoạt động", "Ngừng hoạt động" });
-            cboStatus.SelectedIndex = 0;
             LoadData();
         }
-
-        private void BtnTimKiem_Click(object? sender, EventArgs e) => LoadData(txtSearch.Text);
-
-        private void BtnTaiLai_Click(object? sender, EventArgs e)
-        {
-            txtSearch.Clear();
-            LoadData();
-            ClearFields();
-        }
-
-        private void BtnLamMoi_Click(object? sender, EventArgs e) => ClearFields();
 
         private void LoadData(string keyword = "")
         {
             try
             {
                 grid.DataSource = service.Search(keyword);
-                SetColumnHeader(nameof(NhaCungCapDTO.MaNhaCungCap), "Mã NCC");
+                SetColumnHeader(nameof(NhaCungCapDTO.MaNhaCungCap), "Mã nhà cung cấp");
                 SetColumnHeader(nameof(NhaCungCapDTO.TenNhaCungCap), "Tên nhà cung cấp");
                 SetColumnHeader(nameof(NhaCungCapDTO.SoDienThoai), "Số điện thoại");
                 SetColumnHeader(nameof(NhaCungCapDTO.Email), "Email");
                 SetColumnHeader(nameof(NhaCungCapDTO.DiaChi), "Địa chỉ");
                 SetColumnHeader(nameof(NhaCungCapDTO.TrangThai), "Trạng thái");
                 grid.ClearSelection();
+                selectedId = null;
             }
             catch (Exception ex) { ShowError(ex); }
         }
 
         private void SetColumnHeader(string property, string title)
         {
-            if (grid.Columns[property] is DataGridViewColumn col)
-                col.HeaderText = title;
+            if (grid.Columns[property] is DataGridViewColumn column)
+                column.HeaderText = title;
         }
 
         private NhaCungCapDTO BuildItem() => new()
@@ -123,7 +93,8 @@ namespace ComputerStore.GUI.Forms.Suppliers
 
         private void Grid_SelectionChanged(object? sender, EventArgs e)
         {
-            if (grid.CurrentRow?.DataBoundItem is not NhaCungCapDTO item || !grid.CurrentRow.Selected) return;
+            if (grid.CurrentRow?.DataBoundItem is not NhaCungCapDTO item || !grid.CurrentRow.Selected)
+                return;
             selectedId = item.MaNhaCungCap;
             txtName.Text = item.TenNhaCungCap;
             txtPhone.Text = item.SoDienThoai ?? string.Empty;
@@ -143,10 +114,26 @@ namespace ComputerStore.GUI.Forms.Suppliers
             grid.ClearSelection();
         }
 
+        private void BtnTimKiem_Click(object? sender, EventArgs e)
+        {
+            LoadData(txtSearch.Text);
+        }
+
+        private void BtnTaiLai_Click(object? sender, EventArgs e)
+        {
+            txtSearch.Clear();
+            LoadData();
+            ClearFields();
+        }
+
+        private void BtnLamMoi_Click(object? sender, EventArgs e)
+        {
+            ClearFields();
+        }
+
         private void ShowError(Exception ex)
         {
             MessageBox.Show(this, ex.Message, "Lỗi quản lý nhà cung cấp", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
-        */
     }
 }
