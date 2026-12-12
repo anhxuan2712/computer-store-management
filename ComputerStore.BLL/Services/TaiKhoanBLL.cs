@@ -146,13 +146,13 @@ namespace ComputerStore.BLL.Services
 
             if (existing == null)
             {
-                if (matKhau.Length < 6)
+                if (string.IsNullOrWhiteSpace(matKhau) || matKhau.Length < 6)
                 {
-                    message = "Mật khẩu tạo mới phải có ít nhất 6 ký tự.";
+                    message = "Mật khẩu tạo mới phải có ít nhất 6 ký tự và không chỉ chứa khoảng trắng.";
                     return false;
                 }
 
-                var newAccount = new TaiKhoanDTO
+                TaiKhoanDTO newAccount = new TaiKhoanDTO
                 {
                     MaNhanVien = maNhanVien,
                     TenDangNhap = tenDangNhap,
@@ -167,9 +167,9 @@ namespace ComputerStore.BLL.Services
             }
 
             bool updatePassword = matKhau.Length > 0;
-            if (updatePassword && matKhau.Length < 6)
+            if (updatePassword && (string.IsNullOrWhiteSpace(matKhau) || matKhau.Length < 6))
             {
-                message = "Mật khẩu mới phải có ít nhất 6 ký tự.";
+                message = "Mật khẩu mới phải có ít nhất 6 ký tự và không chỉ chứa khoảng trắng.";
                 return false;
             }
 

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 using ComputerStore.DAL.Repositories;
 using ComputerStore.DTO.Entities;
 
@@ -24,22 +23,25 @@ namespace ComputerStore.BLL.Services
         // 2. TIM KIEM NHAN VIEN
         public List<NhanVienDTO> Search(string keyword)
         {
-            keyword = keyword?.Trim() ?? string.Empty;
-            return keyword.Length == 0
-                ? nhanVienDAL.GetAll()
-                : nhanVienDAL.Search(keyword);
+            keyword = keyword == null ? string.Empty : keyword.Trim();
+            if (keyword.Length == 0)
+            {
+                return nhanVienDAL.GetAll();
+            }
+
+            return nhanVienDAL.Search(keyword);
         }
 
         // 3. TIM NHAN VIEN THEO MA
         public NhanVienDTO? GetById(int id)
         {
             if (id <= 0)
-                throw new ArgumentException("Mã nhân viên không hợp lệ.");
+                return null;
 
             return nhanVienDAL.GetById(id);
         }
 
-        // 4. THEM NHAN VIEN (TRA VE THONG BAO)
+        // 4. THEM NHAN VIEN
         public bool Insert(NhanVienDTO nhanVien, out string message)
         {
             if (!Validate(nhanVien, out message))
@@ -55,16 +57,7 @@ namespace ComputerStore.BLL.Services
             return true;
         }
 
-        // Overload cu giu tuong thich nguoc
-        public bool Insert(NhanVienDTO nhanVien)
-        {
-            if (!Insert(nhanVien, out string message))
-                throw new ArgumentException(message);
-
-            return true;
-        }
-
-        // 5. CAP NHAT NHAN VIEN (TRA VE THONG BAO)
+        // 5. CAP NHAT NHAN VIEN
         public bool Update(NhanVienDTO nhanVien, out string message)
         {
             if (nhanVien == null || nhanVien.MaNhanVien <= 0)
@@ -86,16 +79,7 @@ namespace ComputerStore.BLL.Services
             return true;
         }
 
-        // Overload cu giu tuong thich nguoc
-        public bool Update(NhanVienDTO nhanVien)
-        {
-            if (!Update(nhanVien, out string message))
-                throw new ArgumentException(message);
-
-            return true;
-        }
-
-        // 6. XOA NHAN VIEN (TRA VE THONG BAO)
+        // 6. XOA NHAN VIEN
         public bool Delete(int id, out string message)
         {
             if (id <= 0)
@@ -120,15 +104,6 @@ namespace ComputerStore.BLL.Services
             return true;
         }
 
-        // Overload cu giu tuong thich nguoc
-        public bool Delete(int id)
-        {
-            if (!Delete(id, out string message))
-                throw new ArgumentException(message);
-
-            return true;
-        }
-
         // 7. KIEM TRA DU LIEU NHAN VIEN
         private bool Validate(NhanVienDTO nhanVien, out string message)
         {
@@ -138,7 +113,8 @@ namespace ComputerStore.BLL.Services
                 return false;
             }
 
-            nhanVien.HoTen = nhanVien.HoTen?.Trim() ?? string.Empty;
+            // Chuẩn hóa dữ liệu: xóa khoảng trắng thừa, chuỗi rỗng đổi thành null cho các cột không bắt buộc
+            nhanVien.HoTen = nhanVien.HoTen == null ? string.Empty : nhanVien.HoTen.Trim();
             nhanVien.GioiTinh = string.IsNullOrWhiteSpace(nhanVien.GioiTinh) ? "Khac" : nhanVien.GioiTinh.Trim();
             nhanVien.SoDienThoai = string.IsNullOrWhiteSpace(nhanVien.SoDienThoai) ? null : nhanVien.SoDienThoai.Trim();
             nhanVien.Email = string.IsNullOrWhiteSpace(nhanVien.Email) ? null : nhanVien.Email.Trim();
@@ -170,7 +146,7 @@ namespace ComputerStore.BLL.Services
 
             if (nhanVien.SoDienThoai != null)
             {
-                if (!Regex.IsMatch(nhanVien.SoDienThoai, @"^0\d{9,10}$"))
+                if (!IsValidPhone(nhanVien.SoDienThoai))
                 {
                     message = "Số điện thoại phải bắt đầu bằng 0 và gồm 10-11 chữ số.";
                     return false;
@@ -191,7 +167,7 @@ namespace ComputerStore.BLL.Services
                     return false;
                 }
 
-                if (!Regex.IsMatch(nhanVien.Email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+                if (!IsValidEmail(nhanVien.Email))
                 {
                     message = "Email không đúng định dạng.";
                     return false;
@@ -217,6 +193,42 @@ namespace ComputerStore.BLL.Services
             }
 
             message = string.Empty;
+            return true;
+        }
+
+        // Kiểm tra SĐT Việt Nam: bắt đầu bằng '0', dài 10-11 ký tự và toàn bộ là chữ số
+        private bool IsValidPhone(string sdt)
+        {
+            if (sdt.Length < 10 || sdt.Length > 11)
+                return false;
+
+            if (sdt[0] != '0')
+                return false;
+
+            foreach (char c in sdt)
+            {
+                if (!char.IsDigit(c))
+                    return false;
+            }
+
+            return true;
+        }
+
+        // Kiểm tra Email cơ bản: không có khoảng trắng, có 1 dấu '@' và có dấu '.' phía sau '@'
+        private bool IsValidEmail(string email)
+        {
+            if (email.Contains(' '))
+                return false;
+
+            int atIndex = email.IndexOf('@');
+            int lastAtIndex = email.LastIndexOf('@');
+            if (atIndex <= 0 || atIndex != lastAtIndex)
+                return false;
+
+            int dotIndex = email.IndexOf('.', atIndex + 1);
+            if (dotIndex <= atIndex + 1 || dotIndex >= email.Length - 1)
+                return false;
+
             return true;
         }
     }

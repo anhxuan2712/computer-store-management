@@ -26,7 +26,16 @@ namespace ComputerStore.DAL.Repositories
         public List<NhanVienDTO> GetAll()
         {
             string query = SelectColumns + " ORDER BY MaNhanVien;";
-            return ReadList(query);
+
+            using (MySqlConnection connection = DbConnection.GetConnection())
+            {
+                connection.Open();
+
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+                    return ReadList(command);
+                }
+            }
         }
 
         // 2. TIM KIEM NHAN VIEN THEO MA, HO TEN, SDT HOAC EMAIL
@@ -39,11 +48,18 @@ namespace ComputerStore.DAL.Repositories
                    OR Email LIKE @TuKhoa
                 ORDER BY MaNhanVien;";
 
-            return ReadList(
-                query,
-                new MySqlParameter("@MaNhanVien", keyword),
-                new MySqlParameter("@TuKhoa", "%" + keyword + "%")
-            );
+            using (MySqlConnection connection = DbConnection.GetConnection())
+            {
+                connection.Open();
+
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@MaNhanVien", keyword);
+                    command.Parameters.AddWithValue("@TuKhoa", "%" + keyword + "%");
+
+                    return ReadList(command);
+                }
+            }
         }
 
         // 3. TIM NHAN VIEN THEO MA
@@ -230,29 +246,16 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 10. HAM DOC DANH SACH NHAN VIEN
-        private List<NhanVienDTO> ReadList(string query, params MySqlParameter[] parameters)
+        // 10. HAM DOC DANH SACH NHAN VIEN TU COMMAND
+        private List<NhanVienDTO> ReadList(MySqlCommand command)
         {
             List<NhanVienDTO> danhSach = new List<NhanVienDTO>();
 
-            using (MySqlConnection connection = DbConnection.GetConnection())
+            using (MySqlDataReader reader = command.ExecuteReader())
             {
-                connection.Open();
-
-                using (MySqlCommand command = new MySqlCommand(query, connection))
+                while (reader.Read())
                 {
-                    if (parameters.Length > 0)
-                    {
-                        command.Parameters.AddRange(parameters);
-                    }
-
-                    using (MySqlDataReader reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            danhSach.Add(MapNhanVien(reader));
-                        }
-                    }
+                    danhSach.Add(MapNhanVien(reader));
                 }
             }
 
