@@ -269,27 +269,27 @@ namespace ComputerStore.DAL.Repositories
             {
                 MaNhanVien = reader.GetInt32("MaNhanVien"),
                 HoTen = reader.GetString("HoTen"),
-                GioiTinh = reader.IsDBNull(reader.GetOrdinal("GioiTinh"))
-                    ? null
-                    : reader.GetString("GioiTinh"),
-                NgaySinh = reader.IsDBNull(reader.GetOrdinal("NgaySinh"))
-                    ? null
-                    : reader.GetDateTime("NgaySinh"),
-                SoDienThoai = reader.IsDBNull(reader.GetOrdinal("SoDienThoai"))
-                    ? null
-                    : reader.GetString("SoDienThoai"),
-                Email = reader.IsDBNull(reader.GetOrdinal("Email"))
-                    ? null
-                    : reader.GetString("Email"),
-                DiaChi = reader.IsDBNull(reader.GetOrdinal("DiaChi"))
-                    ? null
-                    : reader.GetString("DiaChi"),
-                NgayVaoLam = reader.IsDBNull(reader.GetOrdinal("NgayVaoLam"))
-                    ? null
-                    : reader.GetDateTime("NgayVaoLam"),
+                GioiTinh = GetNullableString(reader, "GioiTinh"),
+                NgaySinh = GetNullableDate(reader, "NgaySinh"),
+                SoDienThoai = GetNullableString(reader, "SoDienThoai"),
+                Email = GetNullableString(reader, "Email"),
+                DiaChi = GetNullableString(reader, "DiaChi"),
+                NgayVaoLam = GetNullableDate(reader, "NgayVaoLam"),
                 TrangThai = reader.GetInt32("TrangThai"),
                 NgayTao = reader.GetDateTime("NgayTao")
             };
+        }
+
+        private static string? GetNullableString(MySqlDataReader reader, string columnName)
+        {
+            int index = reader.GetOrdinal(columnName);
+            return reader.IsDBNull(index) ? null : reader.GetString(index);
+        }
+
+        private static DateTime? GetNullableDate(MySqlDataReader reader, string columnName)
+        {
+            int index = reader.GetOrdinal(columnName);
+            return reader.IsDBNull(index) ? null : reader.GetDateTime(index);
         }
 
         // 12. HAM THEM CAC THAM SO NHAN VIEN
