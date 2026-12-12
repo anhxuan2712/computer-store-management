@@ -19,6 +19,7 @@ namespace ComputerStore.GUI.Forms.Main
             currentAccount = account;
             currentEmployee = employee;
             InitializeComponent();
+            WindowState = FormWindowState.Maximized;
         }
 
         /* =====================================================================

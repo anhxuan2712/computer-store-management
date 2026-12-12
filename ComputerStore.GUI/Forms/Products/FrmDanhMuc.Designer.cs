@@ -66,6 +66,7 @@ namespace ComputerStore.GUI.Forms.Products
             grpTimKiem.Location = new Point(12, 12);
             grpTimKiem.Name = "grpTimKiem";
             grpTimKiem.Size = new Size(1237, 66);
+            grpTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             grpTimKiem.TabIndex = 0;
             grpTimKiem.TabStop = false;
             grpTimKiem.Text = "Tìm kiếm danh mục";
@@ -171,6 +172,7 @@ namespace ComputerStore.GUI.Forms.Products
             grpThongTin.Location = new Point(12, 84);
             grpThongTin.Name = "grpThongTin";
             grpThongTin.Size = new Size(1237, 112);
+            grpThongTin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             grpThongTin.TabIndex = 8;
             grpThongTin.TabStop = false;
             grpThongTin.Text = "Thông tin danh mục";
@@ -219,8 +221,13 @@ namespace ComputerStore.GUI.Forms.Products
             // 
             grid.AllowUserToAddRows = false;
             grid.AllowUserToDeleteRows = false;
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            grid.BackgroundColor = Color.White;
             grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            grid.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
             grid.Location = new Point(12, 202);
+            grid.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             grid.MultiSelect = false;
             grid.Name = "grid";
             grid.ReadOnly = true;
@@ -240,6 +247,7 @@ namespace ComputerStore.GUI.Forms.Products
             pnlThongKe.Location = new Point(12, 636);
             pnlThongKe.Name = "pnlThongKe";
             pnlThongKe.Size = new Size(1237, 49);
+            pnlThongKe.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlThongKe.TabIndex = 10;
             // 
             // btnDong
@@ -247,6 +255,7 @@ namespace ComputerStore.GUI.Forms.Products
             btnDong.Location = new Point(1118, 10);
             btnDong.Name = "btnDong";
             btnDong.Size = new Size(94, 29);
+            btnDong.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnDong.TabIndex = 6;
             btnDong.Text = "Đóng";
             btnDong.UseVisualStyleBackColor = true;

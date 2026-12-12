@@ -49,6 +49,7 @@ namespace ComputerStore.GUI.Forms.Suppliers
             grpTimKiem.Location = new Point(12, 12);
             grpTimKiem.Name = "grpTimKiem";
             grpTimKiem.Size = new Size(1076, 66);
+            grpTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             grpTimKiem.TabIndex = 0;
             grpTimKiem.TabStop = false;
             grpTimKiem.Text = "Tìm kiếm nhà cung cấp";
@@ -108,6 +109,7 @@ namespace ComputerStore.GUI.Forms.Suppliers
             grpThongTin.Location = new Point(12, 84);
             grpThongTin.Name = "grpThongTin";
             grpThongTin.Size = new Size(1076, 190);
+            grpThongTin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             grpThongTin.TabIndex = 1;
             grpThongTin.TabStop = false;
             grpThongTin.Text = "Thông tin nhà cung cấp";
@@ -247,6 +249,7 @@ namespace ComputerStore.GUI.Forms.Suppliers
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             grid.Location = new Point(12, 282);
+            grid.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             grid.MultiSelect = false;
             grid.Name = "grid";
             grid.ReadOnly = true;

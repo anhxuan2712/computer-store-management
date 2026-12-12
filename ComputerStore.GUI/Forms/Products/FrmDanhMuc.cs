@@ -28,6 +28,12 @@ namespace ComputerStore.GUI.Forms.Products
                 SetColumnHeader(nameof(DanhMucDTO.MaDanhMuc), "Mã danh mục");
                 SetColumnHeader(nameof(DanhMucDTO.TenDanhMuc), "Tên danh mục");
                 SetColumnHeader(nameof(DanhMucDTO.MoTa), "Mô tả");
+                if (grid.Columns[nameof(DanhMucDTO.MaDanhMuc)] is DataGridViewColumn maColumn)
+                    maColumn.FillWeight = 18;
+                if (grid.Columns[nameof(DanhMucDTO.TenDanhMuc)] is DataGridViewColumn tenColumn)
+                    tenColumn.FillWeight = 32;
+                if (grid.Columns[nameof(DanhMucDTO.MoTa)] is DataGridViewColumn moTaColumn)
+                    moTaColumn.FillWeight = 50;
                 lblTongSP.Text = $"{items.Count} danh mục";
                 selectedId = null;
                 lblDangChon.Text = "-";

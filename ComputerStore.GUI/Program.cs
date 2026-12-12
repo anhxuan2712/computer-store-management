@@ -24,7 +24,7 @@ namespace ComputerStore.GUI
                 return;
             }
 
-            Application.Run(new FrmSanPham());
+            Application.Run(new FrmDanhMuc());
         }
     }
 }
