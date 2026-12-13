@@ -27,6 +27,7 @@ namespace ComputerStore.GUI.Forms.Main
             currentAccount = account;
             currentEmployee = employee;
             InitializeComponent();
+            WindowState = FormWindowState.Maximized;
         }
 
         private void FrmMain_Load(object? sender, EventArgs e)
