@@ -18,14 +18,11 @@ ON DUPLICATE KEY UPDATE
 -- =====================================================
 -- 2. NHAN VIEN
 -- =====================================================
-INSERT INTO NhanVien
+INSERT IGNORE INTO NhanVien
     (HoTen, GioiTinh, NgaySinh, SoDienThoai, Email, DiaChi, NgayVaoLam, TrangThai)
 VALUES
     ('Nguyen Van An', 'Nam', '2000-05-10', '0912345678', 'an@example.com', 'Hà Nội', '2025-01-01', 1),
-    ('Tran Thi Binh', 'Nu', '2001-08-15', '0923456789', 'binh@example.com', 'Hà Nội', '2025-02-01', 1)
-ON DUPLICATE KEY UPDATE 
-    HoTen = VALUES(HoTen),
-    Email = VALUES(Email);
+    ('Tran Thi Binh', 'Nu', '2001-08-15', '0923456789', 'binh@example.com', 'Hà Nội', '2025-02-01', 1);
 
 -- =====================================================
 -- 3. NHA CUNG CAP
@@ -91,20 +88,12 @@ VALUES
 -- =====================================================
 -- 6. TAI KHOAN MAU (Mat khau mac dinh: 123456, luu SHA-256)
 -- =====================================================
-INSERT INTO TaiKhoan (MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai)
+INSERT IGNORE INTO TaiKhoan (MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai)
 SELECT MaNhanVien, 'admin', SHA2('123456', 256), 'Admin', 1
 FROM NhanVien
-WHERE SoDienThoai = '0912345678'
-ON DUPLICATE KEY UPDATE
-    MatKhau = VALUES(MatKhau),
-    VaiTro = VALUES(VaiTro),
-    TrangThai = VALUES(TrangThai);
+WHERE SoDienThoai = '0912345678';
 
-INSERT INTO TaiKhoan (MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai)
+INSERT IGNORE INTO TaiKhoan (MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai)
 SELECT MaNhanVien, 'nhanvien', SHA2('123456', 256), 'NhanVien', 1
 FROM NhanVien
-WHERE SoDienThoai = '0923456789'
-ON DUPLICATE KEY UPDATE
-    MatKhau = VALUES(MatKhau),
-    VaiTro = VALUES(VaiTro),
-    TrangThai = VALUES(TrangThai);
+WHERE SoDienThoai = '0923456789';

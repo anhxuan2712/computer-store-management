@@ -1,12 +1,10 @@
-
 using System;
-
 namespace ComputerStore.DTO.Entities
 {
     public class NhanVienDTO
     {
         public int MaNhanVien { get; set; }
-        public string HoTen { get; set; } = string.Empty;
+        public string HoTen { get; set; } = "";
         public string? GioiTinh { get; set; } = "Khac";
         public DateTime? NgaySinh { get; set; }
         public string? SoDienThoai { get; set; }
