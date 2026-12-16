@@ -24,93 +24,89 @@ namespace ComputerStore.GUI.Forms.Employees
         private void FrmNhanVien_Load(object? sender, EventArgs e)
         {
             cboGioiTinh.Items.Clear();
-            cboGioiTinh.Items.Add("Nam");
-            cboGioiTinh.Items.Add("Nu");
-            cboGioiTinh.Items.Add("Khac");
+            cboGioiTinh.Items.AddRange(new object[] { "Nam", "Nu", "Khac" });
 
             cboTrangThai.Items.Clear();
-            cboTrangThai.Items.Add("Đang làm việc");
-            cboTrangThai.Items.Add("Đã nghỉ việc");
+            cboTrangThai.Items.AddRange(new object[] { "Đang làm việc", "Đã nghỉ việc" });
 
             cboVaiTro.Items.Clear();
-            cboVaiTro.Items.Add("NhanVien");
-            cboVaiTro.Items.Add("Admin");
+            cboVaiTro.Items.AddRange(new object[] { "NhanVien", "Admin" });
 
             cboTrangThaiTK.Items.Clear();
-            cboTrangThaiTK.Items.Add("Hoạt động");
-            cboTrangThaiTK.Items.Add("Bị khóa");
+            cboTrangThaiTK.Items.AddRange(new object[] { "Hoạt động", "Bị khóa" });
 
-            LoadData();
-            ClearInputs();
+            TaiDanhSach();
+            XoaTrangONhap();
         }
 
-        private void LoadData(string keyword = "")
+        private void TaiDanhSach(string keyword = "")
         {
             try
             {
-                dgvNhanVien.DataSource = nhanVienBLL.Search(keyword);
+                dgvNhanVien.DataSource = nhanVienBLL.TimKiem(keyword);
 
-                SetHeader("MaNhanVien", "Mã NV");
-                SetHeader("HoTen", "Họ tên");
-                SetHeader("GioiTinh", "Giới tính");
-                SetHeader("NgaySinh", "Ngày sinh");
-                SetHeader("SoDienThoai", "Số điện thoại");
-                SetHeader("Email", "Email");
-                SetHeader("DiaChi", "Địa chỉ");
-                SetHeader("NgayVaoLam", "Ngày vào làm");
-                SetHeader("TrangThai", "Trạng thái");
-                SetHeader("NgayTao", "Ngày tạo");
-
-                SetColumnFormat("NgaySinh", "dd/MM/yyyy");
-                SetColumnFormat("NgayVaoLam", "dd/MM/yyyy");
-                SetColumnFormat("NgayTao", "dd/MM/yyyy HH:mm");
+                CauHinhCot("MaNhanVien", "Mã NV");
+                CauHinhCot("HoTen", "Họ tên");
+                CauHinhCot("GioiTinh", "Giới tính");
+                CauHinhCot("NgaySinh", "Ngày sinh", "dd/MM/yyyy");
+                CauHinhCot("SoDienThoai", "Số điện thoại");
+                CauHinhCot("Email", "Email");
+                CauHinhCot("DiaChi", "Địa chỉ");
+                CauHinhCot("NgayVaoLam", "Ngày vào làm", "dd/MM/yyyy");
+                CauHinhCot("TrangThai", "Trạng thái");
+                CauHinhCot("NgayTao", "Ngày tạo", "dd/MM/yyyy HH:mm");
 
                 dgvNhanVien.ClearSelection();
             }
             catch (Exception ex)
             {
-                ShowError("Không tải được danh sách nhân viên: " + ex.Message);
+                HienLoi("Không tải được danh sách nhân viên: " + ex.Message);
             }
         }
 
-        private void SetHeader(string columnName, string headerText)
+        private void CauHinhCot(string tenCot, string tieuDe, string? dinhDang = null)
         {
-            DataGridViewColumn? col = dgvNhanVien.Columns[columnName];
-            if (col != null)
+            DataGridViewColumn? col = dgvNhanVien.Columns[tenCot];
+            if (col == null)
+                return;
+
+            col.HeaderText = tieuDe;
+            if (dinhDang != null)
+                col.DefaultCellStyle.Format = dinhDang;
+        }
+
+        private void GanNgay(DateTimePicker dtp, DateTime? ngay)
+        {
+            if (ngay.HasValue)
             {
-                col.HeaderText = headerText;
+                dtp.Value = ngay.Value;
+                dtp.Checked = true;
             }
-        }
-
-        private void SetColumnFormat(string columnName, string format)
-        {
-            DataGridViewColumn? col = dgvNhanVien.Columns[columnName];
-            if (col != null)
+            else
             {
-                col.DefaultCellStyle.Format = format;
+                dtp.Checked = false;
             }
         }
 
-        private NhanVienDTO ReadInputs()
+        private NhanVienDTO DocDuLieuNhap()
         {
-            int maNhanVien = 0;
-            int.TryParse(txtMa.Text, out maNhanVien);
+            int.TryParse(txtMa.Text, out int maNhanVien);
 
-            NhanVienDTO nv = new NhanVienDTO();
-            nv.MaNhanVien = maNhanVien;
-            nv.HoTen = txtHoTen.Text;
-            nv.GioiTinh = cboGioiTinh.SelectedItem != null ? cboGioiTinh.SelectedItem.ToString() : "Khac";
-            nv.NgaySinh = dtpNgaySinh.Checked ? dtpNgaySinh.Value.Date : null;
-            nv.SoDienThoai = txtSdt.Text;
-            nv.Email = txtEmail.Text;
-            nv.DiaChi = txtDiaChi.Text;
-            nv.NgayVaoLam = dtpNgayVaoLam.Checked ? dtpNgayVaoLam.Value.Date : null;
-            nv.TrangThai = cboTrangThai.SelectedIndex == 1 ? 0 : 1;
-
-            return nv;
+            return new NhanVienDTO
+            {
+                MaNhanVien = maNhanVien,
+                HoTen = txtHoTen.Text,
+                GioiTinh = cboGioiTinh.SelectedItem?.ToString() ?? "Khac",
+                NgaySinh = dtpNgaySinh.Checked ? dtpNgaySinh.Value.Date : null,
+                SoDienThoai = txtSdt.Text,
+                Email = txtEmail.Text,
+                DiaChi = txtDiaChi.Text,
+                NgayVaoLam = dtpNgayVaoLam.Checked ? dtpNgayVaoLam.Value.Date : null,
+                TrangThai = cboTrangThai.SelectedIndex == 1 ? 0 : 1
+            };
         }
 
-        private void ClearInputs()
+        private void XoaTrangONhap()
         {
             txtMa.Clear();
             txtHoTen.Clear();
@@ -124,7 +120,7 @@ namespace ComputerStore.GUI.Forms.Employees
             dtpNgayVaoLam.Checked = true;
             cboTrangThai.SelectedIndex = 0;
 
-            ClearAccountInputs();
+            XoaTrangOTaiKhoan();
             grpTaiKhoan.Enabled = false;
 
             dgvNhanVien.ClearSelection();
@@ -134,7 +130,7 @@ namespace ComputerStore.GUI.Forms.Employees
             txtHoTen.Focus();
         }
 
-        private void ClearAccountInputs()
+        private void XoaTrangOTaiKhoan()
         {
             txtTenDangNhap.Clear();
             txtMatKhau.Clear();
@@ -142,14 +138,14 @@ namespace ComputerStore.GUI.Forms.Employees
             cboTrangThaiTK.SelectedIndex = 0;
         }
 
-        private void LoadAccountForEmployee(int maNhanVien)
+        private void TaiTaiKhoanNhanVien(int maNhanVien)
         {
-            ClearAccountInputs();
+            XoaTrangOTaiKhoan();
             grpTaiKhoan.Enabled = true;
 
             try
             {
-                TaiKhoanDTO? tk = taiKhoanBLL.GetByMaNhanVien(maNhanVien);
+                TaiKhoanDTO? tk = taiKhoanBLL.LayTheoMaNhanVien(maNhanVien);
                 if (tk != null)
                 {
                     txtTenDangNhap.Text = tk.TenDangNhap;
@@ -159,7 +155,7 @@ namespace ComputerStore.GUI.Forms.Employees
             }
             catch (Exception ex)
             {
-                ShowError("Không tải được tài khoản nhân viên: " + ex.Message);
+                HienLoi("Không tải được tài khoản nhân viên: " + ex.Message);
             }
         }
 
@@ -175,34 +171,14 @@ namespace ComputerStore.GUI.Forms.Employees
             txtMa.Text = nv.MaNhanVien.ToString();
             txtHoTen.Text = nv.HoTen;
             cboGioiTinh.SelectedItem = string.IsNullOrEmpty(nv.GioiTinh) ? "Khac" : nv.GioiTinh;
-
-            if (nv.NgaySinh.HasValue)
-            {
-                dtpNgaySinh.Value = nv.NgaySinh.Value;
-                dtpNgaySinh.Checked = true;
-            }
-            else
-            {
-                dtpNgaySinh.Checked = false;
-            }
-
+            GanNgay(dtpNgaySinh, nv.NgaySinh);
             txtSdt.Text = nv.SoDienThoai ?? string.Empty;
             txtEmail.Text = nv.Email ?? string.Empty;
             txtDiaChi.Text = nv.DiaChi ?? string.Empty;
-
-            if (nv.NgayVaoLam.HasValue)
-            {
-                dtpNgayVaoLam.Value = nv.NgayVaoLam.Value;
-                dtpNgayVaoLam.Checked = true;
-            }
-            else
-            {
-                dtpNgayVaoLam.Checked = false;
-            }
-
+            GanNgay(dtpNgayVaoLam, nv.NgayVaoLam);
             cboTrangThai.SelectedIndex = nv.TrangThai == 1 ? 0 : 1;
 
-            LoadAccountForEmployee(nv.MaNhanVien);
+            TaiTaiKhoanNhanVien(nv.MaNhanVien);
 
             btnThem.Enabled = false;
             btnSua.Enabled = true;
@@ -223,23 +199,15 @@ namespace ComputerStore.GUI.Forms.Employees
         {
             try
             {
-                NhanVienDTO nv = ReadInputs();
+                NhanVienDTO nv = DocDuLieuNhap();
                 nv.MaNhanVien = 0;
 
-                bool ok = nhanVienBLL.Insert(nv, out string message);
-                if (!ok)
-                {
-                    MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                MessageBox.Show(message, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadData(txtTimKiem.Text);
-                ClearInputs();
+                bool ok = nhanVienBLL.Them(nv, out string message);
+                XuLyKetQua(ok, message);
             }
             catch (Exception ex)
             {
-                ShowError("Lỗi thêm nhân viên: " + ex.Message);
+                HienLoi("Lỗi thêm nhân viên: " + ex.Message);
             }
         }
 
@@ -247,30 +215,21 @@ namespace ComputerStore.GUI.Forms.Employees
         {
             try
             {
-                NhanVienDTO nv = ReadInputs();
+                NhanVienDTO nv = DocDuLieuNhap();
 
                 // Chặn Admin tự chuyển chính mình sang "Đã nghỉ việc"
                 if (currentMaNhanVien > 0 && nv.MaNhanVien == currentMaNhanVien && nv.TrangThai == 0)
                 {
-                    MessageBox.Show("Không thể chuyển trạng thái 'Đã nghỉ việc' cho tài khoản đang đăng nhập.",
-                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    HienCanhBao("Không thể chuyển trạng thái 'Đã nghỉ việc' cho tài khoản đang đăng nhập.");
                     return;
                 }
 
-                bool ok = nhanVienBLL.Update(nv, out string message);
-                if (!ok)
-                {
-                    MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                MessageBox.Show(message, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadData(txtTimKiem.Text);
-                ClearInputs();
+                bool ok = nhanVienBLL.CapNhat(nv, out string message);
+                XuLyKetQua(ok, message);
             }
             catch (Exception ex)
             {
-                ShowError("Lỗi cập nhật nhân viên: " + ex.Message);
+                HienLoi("Lỗi cập nhật nhân viên: " + ex.Message);
             }
         }
 
@@ -281,8 +240,7 @@ namespace ComputerStore.GUI.Forms.Employees
 
             if (currentMaNhanVien > 0 && maNhanVien == currentMaNhanVien)
             {
-                MessageBox.Show("Không thể xóa nhân viên đang đăng nhập.",
-                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                HienCanhBao("Không thể xóa nhân viên đang đăng nhập.");
                 return;
             }
 
@@ -297,20 +255,12 @@ namespace ComputerStore.GUI.Forms.Employees
 
             try
             {
-                bool ok = nhanVienBLL.Delete(maNhanVien, out string message);
-                if (!ok)
-                {
-                    MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                MessageBox.Show(message, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadData(txtTimKiem.Text);
-                ClearInputs();
+                bool ok = nhanVienBLL.Xoa(maNhanVien, out string message);
+                XuLyKetQua(ok, message);
             }
             catch (Exception ex)
             {
-                ShowError("Lỗi xóa nhân viên: " + ex.Message);
+                HienLoi("Lỗi xóa nhân viên: " + ex.Message);
             }
         }
 
@@ -318,14 +268,13 @@ namespace ComputerStore.GUI.Forms.Employees
         {
             if (!int.TryParse(txtMa.Text, out int maNhanVien) || maNhanVien <= 0)
             {
-                MessageBox.Show("Vui lòng chọn nhân viên cần cấp/cập nhật tài khoản.", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                HienCanhBao("Vui lòng chọn nhân viên cần cấp/cập nhật tài khoản.");
                 return;
             }
 
             try
             {
-                string vaiTro = cboVaiTro.SelectedItem != null ? cboVaiTro.SelectedItem.ToString()! : "NhanVien";
+                string vaiTro = cboVaiTro.SelectedItem?.ToString() ?? "NhanVien";
                 int trangThai = cboTrangThaiTK.SelectedIndex == 0 ? 1 : 0;
 
                 // Chặn Admin tự khóa hoặc tự hạ quyền tài khoản đang đăng nhập
@@ -333,20 +282,17 @@ namespace ComputerStore.GUI.Forms.Employees
                 {
                     if (trangThai == 0)
                     {
-                        MessageBox.Show("Không thể tự khóa tài khoản đang đăng nhập.", "Thông báo",
-                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        HienCanhBao("Không thể tự khóa tài khoản đang đăng nhập.");
                         return;
                     }
-
                     if (vaiTro != "Admin")
                     {
-                        MessageBox.Show("Không thể tự hạ quyền tài khoản Quản trị viên đang đăng nhập.", "Thông báo",
-                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        HienCanhBao("Không thể tự hạ quyền tài khoản Quản trị viên đang đăng nhập.");
                         return;
                     }
                 }
 
-                bool ok = taiKhoanBLL.SaveAccount(
+                bool ok = taiKhoanBLL.LuuTaiKhoan(
                     maNhanVien,
                     txtTenDangNhap.Text,
                     txtMatKhau.Text,
@@ -356,7 +302,7 @@ namespace ComputerStore.GUI.Forms.Employees
 
                 if (!ok)
                 {
-                    MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    HienCanhBao(message);
                     return;
                 }
 
@@ -365,21 +311,21 @@ namespace ComputerStore.GUI.Forms.Employees
             }
             catch (Exception ex)
             {
-                ShowError("Lỗi lưu tài khoản: " + ex.Message);
+                HienLoi("Lỗi lưu tài khoản: " + ex.Message);
             }
         }
 
         private void btnLamMoi_Click(object? sender, EventArgs e)
         {
             txtTimKiem.Clear();
-            LoadData();
-            ClearInputs();
+            TaiDanhSach();
+            XoaTrangONhap();
         }
 
         private void btnTimKiem_Click(object? sender, EventArgs e)
         {
-            LoadData(txtTimKiem.Text);
-            ClearInputs();
+            TaiDanhSach(txtTimKiem.Text);
+            XoaTrangONhap();
         }
 
         private void txtTimKiem_KeyDown(object? sender, KeyEventArgs e)
@@ -391,7 +337,25 @@ namespace ComputerStore.GUI.Forms.Employees
             }
         }
 
-        private void ShowError(string message)
+        private void XuLyKetQua(bool ok, string message)
+        {
+            if (!ok)
+            {
+                HienCanhBao(message);
+                return;
+            }
+
+            MessageBox.Show(message, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            TaiDanhSach(txtTimKiem.Text);
+            XoaTrangONhap();
+        }
+
+        private void HienCanhBao(string message)
+        {
+            MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void HienLoi(string message)
         {
             MessageBox.Show(message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }

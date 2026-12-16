@@ -12,30 +12,30 @@ namespace ComputerStore.DAL.Repositories
             "SELECT MaNhanVien, HoTen, GioiTinh, NgaySinh, SoDienThoai, Email, DiaChi, NgayVaoLam, TrangThai, NgayTao FROM NhanVien";
 
         // 1. LAY DANH SACH NHAN VIEN
-        public List<NhanVienDTO> GetAll() =>
-            QueryList(SelectSql + " ORDER BY MaNhanVien;");
+        public List<NhanVienDTO> LayTatCa() =>
+            TruyVanDanhSach(SelectSql + " ORDER BY MaNhanVien;");
 
         // 2. TIM KIEM NHAN VIEN THEO MA, HO TEN, SDT HOAC EMAIL
-        public List<NhanVienDTO> Search(string keyword)
+        public List<NhanVienDTO> TimKiem(string keyword)
         {
             const string sql = SelectSql + @"
                 WHERE CAST(MaNhanVien AS CHAR) = @Ma OR HoTen LIKE @Key OR SoDienThoai LIKE @Key OR Email LIKE @Key
                 ORDER BY MaNhanVien;";
 
-            return QueryList(sql,
+            return TruyVanDanhSach(sql,
                 new MySqlParameter("@Ma", keyword),
                 new MySqlParameter("@Key", "%" + keyword + "%"));
         }
 
         // 3. TIM NHAN VIEN THEO MA
-        public NhanVienDTO? GetById(int id)
+        public NhanVienDTO? LayTheoMa(int id)
         {
-            var list = QueryList(SelectSql + " WHERE MaNhanVien = @Id;", new MySqlParameter("@Id", id));
+            var list = TruyVanDanhSach(SelectSql + " WHERE MaNhanVien = @Id;", new MySqlParameter("@Id", id));
             return list.Count > 0 ? list[0] : null;
         }
 
         // 4. THEM NHAN VIEN
-        public bool Insert(NhanVienDTO nv)
+        public bool Them(NhanVienDTO nv)
         {
             const string sql = @"
                 INSERT INTO NhanVien (HoTen, GioiTinh, NgaySinh, SoDienThoai, Email, DiaChi, NgayVaoLam, TrangThai)
@@ -44,7 +44,7 @@ namespace ComputerStore.DAL.Repositories
             using var conn = DbConnection.GetConnection();
             conn.Open();
             using var cmd = new MySqlCommand(sql, conn);
-            AddParams(cmd, nv);
+            ThemThamSo(cmd, nv);
 
             bool ok = cmd.ExecuteNonQuery() > 0;
             if (ok) nv.MaNhanVien = (int)cmd.LastInsertedId;
@@ -52,7 +52,7 @@ namespace ComputerStore.DAL.Repositories
         }
 
         // 5. CAP NHAT NHAN VIEN
-        public bool Update(NhanVienDTO nv)
+        public bool CapNhat(NhanVienDTO nv)
         {
             const string sql = @"
                 UPDATE NhanVien
@@ -63,14 +63,14 @@ namespace ComputerStore.DAL.Repositories
             using var conn = DbConnection.GetConnection();
             conn.Open();
             using var cmd = new MySqlCommand(sql, conn);
-            AddParams(cmd, nv);
+            ThemThamSo(cmd, nv);
             cmd.Parameters.AddWithValue("@MaNhanVien", nv.MaNhanVien);
 
             return cmd.ExecuteNonQuery() > 0;
         }
 
         // 6. XOA NHAN VIEN
-        public bool Delete(int id)
+        public bool Xoa(int id)
         {
             using var conn = DbConnection.GetConnection();
             conn.Open();
@@ -81,23 +81,23 @@ namespace ComputerStore.DAL.Repositories
         }
 
         // 7. KIEM TRA TRUNG SDT / EMAIL / DU LIEU LIEN QUAN
-        public bool ExistsPhone(string soDienThoai, int excludeMaNhanVien = 0) =>
-            Exists("SELECT COUNT(*) FROM NhanVien WHERE SoDienThoai = @Val AND MaNhanVien <> @Id;",
+        public bool KiemTraTrungSoDienThoai(string soDienThoai, int excludeMaNhanVien = 0) =>
+            KiemTraTonTai("SELECT COUNT(*) FROM NhanVien WHERE SoDienThoai = @Val AND MaNhanVien <> @Id;",
                 new MySqlParameter("@Val", soDienThoai), new MySqlParameter("@Id", excludeMaNhanVien));
 
-        public bool ExistsEmail(string email, int excludeMaNhanVien = 0) =>
-            Exists("SELECT COUNT(*) FROM NhanVien WHERE Email = @Val AND MaNhanVien <> @Id;",
+        public bool KiemTraTrungEmail(string email, int excludeMaNhanVien = 0) =>
+            KiemTraTonTai("SELECT COUNT(*) FROM NhanVien WHERE Email = @Val AND MaNhanVien <> @Id;",
                 new MySqlParameter("@Val", email), new MySqlParameter("@Id", excludeMaNhanVien));
 
-        public bool HasRelatedRecords(int maNhanVien) =>
-            Exists(@"
+        public bool CoDuLieuLienQuan(int maNhanVien) =>
+            KiemTraTonTai(@"
                 SELECT (SELECT COUNT(*) FROM TaiKhoan WHERE MaNhanVien = @Id)
                      + (SELECT COUNT(*) FROM PhieuNhap WHERE MaNhanVien = @Id)
                      + (SELECT COUNT(*) FROM HoaDon WHERE MaNhanVien = @Id);",
                 new MySqlParameter("@Id", maNhanVien));
 
         // CAC HAM PHU DUNG CHUNG TRONG CLASS
-        private static bool Exists(string sql, params MySqlParameter[] parameters)
+        private static bool KiemTraTonTai(string sql, params MySqlParameter[] parameters)
         {
             using var conn = DbConnection.GetConnection();
             conn.Open();
@@ -106,7 +106,7 @@ namespace ComputerStore.DAL.Repositories
             return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
         }
 
-        private static List<NhanVienDTO> QueryList(string sql, params MySqlParameter[] parameters)
+        private static List<NhanVienDTO> TruyVanDanhSach(string sql, params MySqlParameter[] parameters)
         {
             var list = new List<NhanVienDTO>();
             using var conn = DbConnection.GetConnection();
@@ -134,7 +134,7 @@ namespace ComputerStore.DAL.Repositories
             return list;
         }
 
-        private static void AddParams(MySqlCommand cmd, NhanVienDTO nv)
+        private static void ThemThamSo(MySqlCommand cmd, NhanVienDTO nv)
         {
             cmd.Parameters.AddWithValue("@HoTen", nv.HoTen);
             cmd.Parameters.AddWithValue("@GioiTinh", (object?)nv.GioiTinh ?? DBNull.Value);

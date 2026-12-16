@@ -12,9 +12,8 @@ namespace ComputerStore.GUI
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-
             DatabaseService databaseService = new DatabaseService();
-            if (!databaseService.TestConnection(out string message))
+            if (!databaseService.KiemTraKetNoi(out string message))
             {
                 MessageBox.Show(
                     message,
@@ -24,13 +23,11 @@ namespace ComputerStore.GUI
                 );
                 return;
             }
-
             while (true)
             {
                 using var frmLogin = new FrmLogin();
                 if (frmLogin.ShowDialog() != DialogResult.OK || frmLogin.LoggedInAccount == null)
                     break;
-
                 using var frmMain = new FrmMain(frmLogin.LoggedInAccount, frmLogin.LoggedInEmployee);
                 Application.Run(frmMain);
 

@@ -50,21 +50,21 @@ namespace ComputerStore.GUI.Forms.Main
             bool isAdmin = string.Equals(currentAccount.VaiTro, "Admin", StringComparison.OrdinalIgnoreCase);
             btnNhanVien.Visible = isAdmin;
 
-            ShowHome();
+            HienTrangChu();
         }
 
-        private void ShowHome()
+        private void HienTrangChu()
         {
-            CloseActiveForm();
+            DongFormDangMo();
             pnlHome.Visible = true;
             pnlHome.BringToFront();
-            HighlightButton(btnTrangChu);
+            ToMauNutDangChon(btnTrangChu);
             Text = "Quản lý cửa hàng máy tính - Trang chủ";
         }
 
-        private void OpenChildForm(Form childForm, Button senderButton, string title)
+        private void MoFormCon(Form childForm, Button senderButton, string title)
         {
-            CloseActiveForm();
+            DongFormDangMo();
             pnlHome.Visible = false;
 
             activeForm = childForm;
@@ -72,39 +72,39 @@ namespace ComputerStore.GUI.Forms.Main
             childForm.FormBorderStyle = FormBorderStyle.None;
             childForm.MinimumSize = Size.Empty;
             childForm.Dock = DockStyle.Fill;
-            childForm.FormClosed += ChildForm_FormClosed;
+            childForm.FormClosed += FormCon_DaDong;
 
             pnlContent.Controls.Add(childForm);
             childForm.BringToFront();
             childForm.Show();
 
-            HighlightButton(senderButton);
+            ToMauNutDangChon(senderButton);
             Text = $"Quản lý cửa hàng máy tính - {title}";
         }
 
         // Nếu Form con tự đóng (ví dụ bấm nút Đóng trên FrmSanPham/FrmDanhMuc) thì tự quay về Trang chủ
-        private void ChildForm_FormClosed(object? sender, FormClosedEventArgs e)
+        private void FormCon_DaDong(object? sender, FormClosedEventArgs e)
         {
             if (activeForm == sender && !IsDisposed)
             {
                 activeForm = null;
-                ShowHome();
+                HienTrangChu();
             }
         }
 
-        private void CloseActiveForm()
+        private void DongFormDangMo()
         {
             if (activeForm != null)
             {
                 Form closingForm = activeForm;
                 activeForm = null;
-                closingForm.FormClosed -= ChildForm_FormClosed;
+                closingForm.FormClosed -= FormCon_DaDong;
                 closingForm.Close();
                 closingForm.Dispose();
             }
         }
 
-        private void HighlightButton(Button btn)
+        private void ToMauNutDangChon(Button btn)
         {
             if (activeButton != null)
             {
@@ -121,7 +121,7 @@ namespace ComputerStore.GUI.Forms.Main
 
         private void btnTrangChu_Click(object? sender, EventArgs e)
         {
-            ShowHome();
+            HienTrangChu();
         }
 
         private void btnBanHang_Click(object? sender, EventArgs e)
@@ -129,7 +129,7 @@ namespace ComputerStore.GUI.Forms.Main
             FrmBanHang frm = new FrmBanHang();
             frm.MaNhanVien = currentAccount.MaNhanVien;
             frm.TenNhanVien = currentEmployee != null ? currentEmployee.HoTen : null;
-            OpenChildForm(frm, btnBanHang, "Bán hàng");
+            MoFormCon(frm, btnBanHang, "Bán hàng");
         }
 
         private void btnNhapHang_Click(object? sender, EventArgs e)
@@ -137,33 +137,33 @@ namespace ComputerStore.GUI.Forms.Main
             FrmNhapHang frm = new FrmNhapHang();
             frm.MaNhanVien = currentAccount.MaNhanVien;
             frm.TenNhanVien = currentEmployee != null ? currentEmployee.HoTen : null;
-            OpenChildForm(frm, btnNhapHang, "Nhập hàng");
+            MoFormCon(frm, btnNhapHang, "Nhập hàng");
         }
 
         private void btnKhachHang_Click(object? sender, EventArgs e)
         {
-            OpenChildForm(new FrmKhachHang(), btnKhachHang, "Quản lý khách hàng");
+            MoFormCon(new FrmKhachHang(), btnKhachHang, "Quản lý khách hàng");
         }
 
         private void btnSanPham_Click(object? sender, EventArgs e)
         {
-            OpenChildForm(new FrmSanPham(), btnSanPham, "Quản lý sản phẩm");
+            MoFormCon(new FrmSanPham(), btnSanPham, "Quản lý sản phẩm");
         }
 
         private void btnDanhMuc_Click(object? sender, EventArgs e)
         {
-            OpenChildForm(new FrmDanhMuc(), btnDanhMuc, "Quản lý danh mục");
+            MoFormCon(new FrmDanhMuc(), btnDanhMuc, "Quản lý danh mục");
         }
 
         private void btnNhaCungCap_Click(object? sender, EventArgs e)
         {
-            OpenChildForm(new FrmNhaCungCap(), btnNhaCungCap, "Quản lý nhà cung cấp");
+            MoFormCon(new FrmNhaCungCap(), btnNhaCungCap, "Quản lý nhà cung cấp");
         }
 
         private void btnNhanVien_Click(object? sender, EventArgs e)
         {
             FrmNhanVien frm = new FrmNhanVien(currentAccount.MaNhanVien);
-            OpenChildForm(frm, btnNhanVien, "Quản lý nhân viên");
+            MoFormCon(frm, btnNhanVien, "Quản lý nhân viên");
         }
 
         private void btnDangXuat_Click(object? sender, EventArgs e)
@@ -183,7 +183,7 @@ namespace ComputerStore.GUI.Forms.Main
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            CloseActiveForm();
+            DongFormDangMo();
             menuFontRegular.Dispose();
             menuFontBold.Dispose();
             base.OnFormClosed(e);

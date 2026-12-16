@@ -15,39 +15,39 @@ namespace ComputerStore.BLL.Services
         }
 
         // 1. LAY DANH SACH NHAN VIEN
-        public List<NhanVienDTO> GetAll()
+        public List<NhanVienDTO> LayTatCa()
         {
-            return nhanVienDAL.GetAll();
+            return nhanVienDAL.LayTatCa();
         }
 
         // 2. TIM KIEM NHAN VIEN
-        public List<NhanVienDTO> Search(string keyword)
+        public List<NhanVienDTO> TimKiem(string keyword)
         {
             keyword = keyword == null ? string.Empty : keyword.Trim();
             if (keyword.Length == 0)
             {
-                return nhanVienDAL.GetAll();
+                return nhanVienDAL.LayTatCa();
             }
 
-            return nhanVienDAL.Search(keyword);
+            return nhanVienDAL.TimKiem(keyword);
         }
 
         // 3. TIM NHAN VIEN THEO MA
-        public NhanVienDTO? GetById(int id)
+        public NhanVienDTO? LayTheoMa(int id)
         {
             if (id <= 0)
                 return null;
 
-            return nhanVienDAL.GetById(id);
+            return nhanVienDAL.LayTheoMa(id);
         }
 
         // 4. THEM NHAN VIEN
-        public bool Insert(NhanVienDTO nhanVien, out string message)
+        public bool Them(NhanVienDTO nhanVien, out string message)
         {
-            if (!Validate(nhanVien, out message))
+            if (!KiemTraHopLe(nhanVien, out message))
                 return false;
 
-            if (!nhanVienDAL.Insert(nhanVien))
+            if (!nhanVienDAL.Them(nhanVien))
             {
                 message = "Không thể thêm nhân viên.";
                 return false;
@@ -58,7 +58,7 @@ namespace ComputerStore.BLL.Services
         }
 
         // 5. CAP NHAT NHAN VIEN
-        public bool Update(NhanVienDTO nhanVien, out string message)
+        public bool CapNhat(NhanVienDTO nhanVien, out string message)
         {
             if (nhanVien == null || nhanVien.MaNhanVien <= 0)
             {
@@ -66,10 +66,10 @@ namespace ComputerStore.BLL.Services
                 return false;
             }
 
-            if (!Validate(nhanVien, out message))
+            if (!KiemTraHopLe(nhanVien, out message))
                 return false;
 
-            if (!nhanVienDAL.Update(nhanVien))
+            if (!nhanVienDAL.CapNhat(nhanVien))
             {
                 message = "Không tìm thấy nhân viên để cập nhật.";
                 return false;
@@ -80,7 +80,7 @@ namespace ComputerStore.BLL.Services
         }
 
         // 6. XOA NHAN VIEN
-        public bool Delete(int id, out string message)
+        public bool Xoa(int id, out string message)
         {
             if (id <= 0)
             {
@@ -88,13 +88,13 @@ namespace ComputerStore.BLL.Services
                 return false;
             }
 
-            if (nhanVienDAL.HasRelatedRecords(id))
+            if (nhanVienDAL.CoDuLieuLienQuan(id))
             {
                 message = "Nhân viên đã có tài khoản hoặc chứng từ liên quan, không thể xóa. Hãy chuyển trạng thái sang 'Đã nghỉ việc'.";
                 return false;
             }
 
-            if (!nhanVienDAL.Delete(id))
+            if (!nhanVienDAL.Xoa(id))
             {
                 message = "Không tìm thấy nhân viên để xóa.";
                 return false;
@@ -105,7 +105,7 @@ namespace ComputerStore.BLL.Services
         }
 
         // 7. KIEM TRA DU LIEU NHAN VIEN
-        private bool Validate(NhanVienDTO nhanVien, out string message)
+        private bool KiemTraHopLe(NhanVienDTO nhanVien, out string message)
         {
             if (nhanVien == null)
             {
@@ -146,13 +146,13 @@ namespace ComputerStore.BLL.Services
 
             if (nhanVien.SoDienThoai != null)
             {
-                if (!IsValidPhone(nhanVien.SoDienThoai))
+                if (!KiemTraSoDienThoaiHopLe(nhanVien.SoDienThoai))
                 {
                     message = "Số điện thoại phải bắt đầu bằng 0 và gồm 10-11 chữ số.";
                     return false;
                 }
 
-                if (nhanVienDAL.ExistsPhone(nhanVien.SoDienThoai, nhanVien.MaNhanVien))
+                if (nhanVienDAL.KiemTraTrungSoDienThoai(nhanVien.SoDienThoai, nhanVien.MaNhanVien))
                 {
                     message = "Số điện thoại này đã thuộc về nhân viên khác.";
                     return false;
@@ -167,13 +167,13 @@ namespace ComputerStore.BLL.Services
                     return false;
                 }
 
-                if (!IsValidEmail(nhanVien.Email))
+                if (!KiemTraEmailHopLe(nhanVien.Email))
                 {
                     message = "Email không đúng định dạng.";
                     return false;
                 }
 
-                if (nhanVienDAL.ExistsEmail(nhanVien.Email, nhanVien.MaNhanVien))
+                if (nhanVienDAL.KiemTraTrungEmail(nhanVien.Email, nhanVien.MaNhanVien))
                 {
                     message = "Email này đã thuộc về nhân viên khác.";
                     return false;
@@ -197,7 +197,7 @@ namespace ComputerStore.BLL.Services
         }
 
         // Kiểm tra SĐT Việt Nam: bắt đầu bằng '0', dài 10-11 ký tự và toàn bộ là chữ số
-        private bool IsValidPhone(string sdt)
+        private bool KiemTraSoDienThoaiHopLe(string sdt)
         {
             if (sdt.Length < 10 || sdt.Length > 11)
                 return false;
@@ -215,7 +215,7 @@ namespace ComputerStore.BLL.Services
         }
 
         // Kiểm tra Email cơ bản: không có khoảng trắng, có 1 dấu '@' và có dấu '.' phía sau '@'
-        private bool IsValidEmail(string email)
+        private bool KiemTraEmailHopLe(string email)
         {
             if (email.Contains(' '))
                 return false;

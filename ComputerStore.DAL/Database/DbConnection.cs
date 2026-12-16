@@ -5,7 +5,7 @@ namespace ComputerStore.DAL.Database
 {
     public static class DbConnection
     {
-        private static string GetConnectionString()
+        private static string LayChuoiKetNoi()
         {
             string? user = Environment.GetEnvironmentVariable("COMPUTERSTORE_DB_USER");
             string? password = Environment.GetEnvironmentVariable("COMPUTERSTORE_DB_PASSWORD");
@@ -28,9 +28,9 @@ namespace ComputerStore.DAL.Database
             return builder.ConnectionString;
         }
 
-        public static MySqlConnection GetConnection() => new MySqlConnection(GetConnectionString());
+        public static MySqlConnection GetConnection() => new MySqlConnection(LayChuoiKetNoi());
 
-        public static bool TestConnection(out string message)
+        public static bool KiemTraKetNoi(out string message)
         {
             try
             {

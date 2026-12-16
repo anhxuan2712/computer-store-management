@@ -11,15 +11,15 @@ namespace ComputerStore.DAL.Repositories
             "SELECT MaTaiKhoan, MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai, NgayTao FROM TaiKhoan";
 
         // 1. TIM TAI KHOAN THEO TEN DANG NHAP
-        public TaiKhoanDTO? GetByUsername(string tenDangNhap) =>
-            GetOne(SelectSql + " WHERE TenDangNhap = @Val LIMIT 1;", tenDangNhap);
+        public TaiKhoanDTO? LayTheoTenDangNhap(string tenDangNhap) =>
+            LayMotBanGhi(SelectSql + " WHERE TenDangNhap = @Val LIMIT 1;", tenDangNhap);
 
         // 2. TIM TAI KHOAN THEO MA NHAN VIEN
-        public TaiKhoanDTO? GetByMaNhanVien(int maNhanVien) =>
-            GetOne(SelectSql + " WHERE MaNhanVien = @Val LIMIT 1;", maNhanVien);
+        public TaiKhoanDTO? LayTheoMaNhanVien(int maNhanVien) =>
+            LayMotBanGhi(SelectSql + " WHERE MaNhanVien = @Val LIMIT 1;", maNhanVien);
 
         // 3. KIEM TRA TRUNG TEN DANG NHAP
-        public bool ExistsUsername(string tenDangNhap, int excludeMaTaiKhoan = 0)
+        public bool KiemTraTrungTenDangNhap(string tenDangNhap, int excludeMaTaiKhoan = 0)
         {
             const string sql = "SELECT COUNT(*) FROM TaiKhoan WHERE TenDangNhap = @TenDangNhap AND MaTaiKhoan <> @MaTaiKhoan;";
 
@@ -33,7 +33,7 @@ namespace ComputerStore.DAL.Repositories
         }
 
         // 4. THEM TAI KHOAN MOI
-        public bool Insert(TaiKhoanDTO tk)
+        public bool Them(TaiKhoanDTO tk)
         {
             const string sql = @"
                 INSERT INTO TaiKhoan (MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai)
@@ -52,7 +52,7 @@ namespace ComputerStore.DAL.Repositories
         }
 
         // 5. CAP NHAT TAI KHOAN (CO HOAC KHONG DOI MAT KHAU)
-        public bool Update(TaiKhoanDTO tk, bool updatePassword)
+        public bool CapNhat(TaiKhoanDTO tk, bool updatePassword)
         {
             string sql = updatePassword
                 ? "UPDATE TaiKhoan SET TenDangNhap = @TenDangNhap, MatKhau = @MatKhau, VaiTro = @VaiTro, TrangThai = @TrangThai WHERE MaTaiKhoan = @MaTaiKhoan;"
@@ -72,7 +72,7 @@ namespace ComputerStore.DAL.Repositories
         }
 
         // HAM PHU: TIM 1 TAI KHOAN VA CHUYEN SANG DTO
-        private static TaiKhoanDTO? GetOne(string sql, object value)
+        private static TaiKhoanDTO? LayMotBanGhi(string sql, object value)
         {
             using var conn = DbConnection.GetConnection();
             conn.Open();

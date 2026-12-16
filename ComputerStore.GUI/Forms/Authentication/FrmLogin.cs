@@ -29,7 +29,7 @@ namespace ComputerStore.GUI.Forms.Authentication
         {
             try
             {
-                bool ok = taiKhoanBLL.Login(
+                bool ok = taiKhoanBLL.DangNhap(
                     txtTenDangNhap.Text,
                     txtMatKhau.Text,
                     out TaiKhoanDTO? taiKhoan,
