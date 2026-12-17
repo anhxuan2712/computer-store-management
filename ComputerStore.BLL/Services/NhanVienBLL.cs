@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using ComputerStore.DAL.Repositories;
 using ComputerStore.DTO.Entities;
 
@@ -8,13 +8,11 @@ namespace ComputerStore.BLL.Services
     {
         private readonly NhanVienDAL nhanVienDAL = new NhanVienDAL();
 
-        // 1. Lấy tất cả nhân viên
         public List<NhanVienDTO> LayTatCa()
         {
             return nhanVienDAL.LayTatCa();
         }
 
-        // 2. Tìm kiếm nhân viên (nếu ô tìm kiếm trống thì lấy tất cả)
         public List<NhanVienDTO> TimKiem(string tuKhoa)
         {
             tuKhoa = tuKhoa.Trim();
@@ -25,65 +23,60 @@ namespace ComputerStore.BLL.Services
             return nhanVienDAL.TimKiem(tuKhoa);
         }
 
-        // 3. Lấy 1 nhân viên theo mã
         public NhanVienDTO? LayTheoMa(int maNhanVien)
         {
             return nhanVienDAL.LayTheoMa(maNhanVien);
         }
 
-        // 4. Thêm nhân viên mới
         public bool Them(NhanVienDTO nv, out string thongBao)
         {
             ChuanHoa(nv);
 
             if (nv.HoTen == "")
             {
-                thongBao = "Họ tên nhân viên không được để trống.";
+                thongBao = "Há» tÃªn nhÃ¢n viÃªn khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.";
                 return false;
             }
 
             nhanVienDAL.Them(nv);
-            thongBao = "Thêm nhân viên thành công.";
+            thongBao = "ThÃªm nhÃ¢n viÃªn thÃ nh cÃ´ng.";
             return true;
         }
 
-        // 5. Cập nhật nhân viên
         public bool CapNhat(NhanVienDTO nv, out string thongBao)
         {
             ChuanHoa(nv);
 
             if (nv.MaNhanVien <= 0)
             {
-                thongBao = "Vui lòng chọn nhân viên cần sửa.";
+                thongBao = "Vui lÃ²ng chá»n nhÃ¢n viÃªn cáº§n sá»­a.";
                 return false;
             }
 
             if (nv.HoTen == "")
             {
-                thongBao = "Họ tên nhân viên không được để trống.";
+                thongBao = "Há» tÃªn nhÃ¢n viÃªn khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.";
                 return false;
             }
 
             nhanVienDAL.CapNhat(nv);
-            thongBao = "Cập nhật nhân viên thành công.";
+            thongBao = "Cáº­p nháº­t nhÃ¢n viÃªn thÃ nh cÃ´ng.";
             return true;
         }
 
-        // 6. Xóa nhân viên
         public bool Xoa(int maNhanVien, out string thongBao)
         {
             if (maNhanVien <= 0)
             {
-                thongBao = "Vui lòng chọn nhân viên cần xóa.";
+                thongBao = "Vui lÃ²ng chá»n nhÃ¢n viÃªn cáº§n xÃ³a.";
                 return false;
             }
 
             nhanVienDAL.Xoa(maNhanVien);
-            thongBao = "Xóa nhân viên thành công.";
+            thongBao = "XÃ³a nhÃ¢n viÃªn thÃ nh cÃ´ng.";
             return true;
         }
 
-        // Xóa khoảng trắng thừa; ô SĐT/Email/Địa chỉ để trống thì đổi thành null để không lỗi UNIQUE trong MySQL
         private void ChuanHoa(NhanVienDTO nv)
         {
             nv.HoTen = nv.HoTen.Trim();

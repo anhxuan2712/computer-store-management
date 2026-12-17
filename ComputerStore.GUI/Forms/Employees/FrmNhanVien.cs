@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using ComputerStore.BLL.Services;
 using ComputerStore.DTO.Entities;
@@ -30,22 +30,21 @@ namespace ComputerStore.GUI.Forms.Employees
             cboGioiTinh.Items.Add("Khac");
 
             cboTrangThai.Items.Clear();
-            cboTrangThai.Items.Add("Đang làm việc");
-            cboTrangThai.Items.Add("Đã nghỉ việc");
+            cboTrangThai.Items.Add("Äang lÃ m viá»‡c");
+            cboTrangThai.Items.Add("ÄÃ£ nghá»‰ viá»‡c");
 
             cboVaiTro.Items.Clear();
             cboVaiTro.Items.Add("NhanVien");
             cboVaiTro.Items.Add("Admin");
 
             cboTrangThaiTK.Items.Clear();
-            cboTrangThaiTK.Items.Add("Hoạt động");
-            cboTrangThaiTK.Items.Add("Bị khóa");
+            cboTrangThaiTK.Items.Add("Hoáº¡t Ä‘á»™ng");
+            cboTrangThaiTK.Items.Add("Bá»‹ khÃ³a");
 
             TaiDanhSach("");
             XoaTrangONhap();
         }
 
-        // Tải danh sách nhân viên lên bảng DataGridView
         private void TaiDanhSach(string tuKhoa)
         {
             try
@@ -55,11 +54,10 @@ namespace ComputerStore.GUI.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message);
+                MessageBox.Show("Lá»—i táº£i dá»¯ liá»‡u: " + ex.Message);
             }
         }
 
-        // Lấy dữ liệu từ các ô nhập trên Form tạo thành 1 NhanVienDTO
         private NhanVienDTO DocDuLieuNhap()
         {
             int ma = 0;
@@ -85,7 +83,6 @@ namespace ComputerStore.GUI.Forms.Employees
             return nv;
         }
 
-        // Xóa trắng các ô nhập để sẵn sàng thêm mới
         private void XoaTrangONhap()
         {
             txtMa.Clear();
@@ -111,7 +108,6 @@ namespace ComputerStore.GUI.Forms.Employees
             dgvNhanVien.ClearSelection();
         }
 
-        // Khi click chọn 1 dòng nhân viên trên bảng -> đổ thông tin lên các ô nhập
         private void dgvNhanVien_SelectionChanged(object? sender, EventArgs e)
         {
             if (dgvNhanVien.CurrentRow == null || !dgvNhanVien.CurrentRow.Selected)
@@ -144,7 +140,6 @@ namespace ComputerStore.GUI.Forms.Employees
 
             cboTrangThai.SelectedIndex = nv.TrangThai == 1 ? 0 : 1;
 
-            // Tải tài khoản của nhân viên đó sang khung bên phải
             grpTaiKhoan.Enabled = true;
             txtTenDangNhap.Clear();
             txtMatKhau.Clear();
@@ -164,18 +159,16 @@ namespace ComputerStore.GUI.Forms.Employees
             btnXoa.Enabled = true;
         }
 
-        // Hiển thị cột TrangThai dạng chữ dễ đọc (1 -> Đang làm, 0 -> Đã nghỉ)
         private void dgvNhanVien_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
         {
             if (dgvNhanVien.Columns[e.ColumnIndex].Name == "TrangThai" && e.Value != null)
             {
-                if (Convert.ToInt32(e.Value) == 1) e.Value = "Đang làm";
-                else e.Value = "Đã nghỉ";
+                if (Convert.ToInt32(e.Value) == 1) e.Value = "Äang lÃ m";
+                else e.Value = "ÄÃ£ nghá»‰";
                 e.FormattingApplied = true;
             }
         }
 
-        // Nút Thêm nhân viên
         private void btnThem_Click(object? sender, EventArgs e)
         {
             try
@@ -192,11 +185,10 @@ namespace ComputerStore.GUI.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể thêm (có thể bị trùng SĐT/Email): " + ex.Message);
+                MessageBox.Show("KhÃ´ng thá»ƒ thÃªm (cÃ³ thá»ƒ bá»‹ trÃ¹ng SÄT/Email): " + ex.Message);
             }
         }
 
-        // Nút Sửa nhân viên
         private void btnSua_Click(object? sender, EventArgs e)
         {
             try
@@ -205,7 +197,7 @@ namespace ComputerStore.GUI.Forms.Employees
 
                 if (maNhanVienDangNhap > 0 && nv.MaNhanVien == maNhanVienDangNhap && nv.TrangThai == 0)
                 {
-                    MessageBox.Show("Không thể tự chuyển sang 'Đã nghỉ việc' cho tài khoản đang đăng nhập!");
+                    MessageBox.Show("KhÃ´ng thá»ƒ tá»± chuyá»ƒn sang 'ÄÃ£ nghá»‰ viá»‡c' cho tÃ i khoáº£n Ä‘ang Ä‘Äƒng nháº­p!");
                     return;
                 }
 
@@ -220,11 +212,10 @@ namespace ComputerStore.GUI.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể sửa (có thể bị trùng SĐT/Email): " + ex.Message);
+                MessageBox.Show("KhÃ´ng thá»ƒ sá»­a (cÃ³ thá»ƒ bá»‹ trÃ¹ng SÄT/Email): " + ex.Message);
             }
         }
 
-        // Nút Xóa nhân viên
         private void btnXoa_Click(object? sender, EventArgs e)
         {
             int ma = 0;
@@ -233,11 +224,11 @@ namespace ComputerStore.GUI.Forms.Employees
 
             if (maNhanVienDangNhap > 0 && ma == maNhanVienDangNhap)
             {
-                MessageBox.Show("Không thể tự xóa nhân viên đang đăng nhập!");
+                MessageBox.Show("KhÃ´ng thá»ƒ tá»± xÃ³a nhÃ¢n viÃªn Ä‘ang Ä‘Äƒng nháº­p!");
                 return;
             }
 
-            DialogResult hoi = MessageBox.Show("Bạn có chắc muốn xóa nhân viên này?", "Xác nhận", MessageBoxButtons.YesNo);
+            DialogResult hoi = MessageBox.Show("Báº¡n cÃ³ cháº¯c muá»‘n xÃ³a nhÃ¢n viÃªn nÃ y?", "XÃ¡c nháº­n", MessageBoxButtons.YesNo);
             if (hoi != DialogResult.Yes) return;
 
             try
@@ -253,11 +244,10 @@ namespace ComputerStore.GUI.Forms.Employees
             }
             catch
             {
-                MessageBox.Show("Không thể xóa vì nhân viên này đã có tài khoản hoặc hóa đơn liên quan!");
+                MessageBox.Show("KhÃ´ng thá»ƒ xÃ³a vÃ¬ nhÃ¢n viÃªn nÃ y Ä‘Ã£ cÃ³ tÃ i khoáº£n hoáº·c hÃ³a Ä‘Æ¡n liÃªn quan!");
             }
         }
 
-        // Nút Lưu tài khoản (cấp mới hoặc cập nhật tài khoản cho nhân viên đang chọn)
         private void btnLuuTaiKhoan_Click(object? sender, EventArgs e)
         {
             int ma = 0;
@@ -271,7 +261,7 @@ namespace ComputerStore.GUI.Forms.Employees
 
                 if (maNhanVienDangNhap > 0 && ma == maNhanVienDangNhap && (trangThai == 0 || vaiTro != "Admin"))
                 {
-                    MessageBox.Show("Không thể tự khóa hoặc tự hạ quyền Admin đang đăng nhập!");
+                    MessageBox.Show("KhÃ´ng thá»ƒ tá»± khÃ³a hoáº·c tá»± háº¡ quyá»n Admin Ä‘ang Ä‘Äƒng nháº­p!");
                     return;
                 }
 
@@ -282,11 +272,10 @@ namespace ComputerStore.GUI.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể lưu tài khoản (có thể trùng tên đăng nhập): " + ex.Message);
+                MessageBox.Show("KhÃ´ng thá»ƒ lÆ°u tÃ i khoáº£n (cÃ³ thá»ƒ trÃ¹ng tÃªn Ä‘Äƒng nháº­p): " + ex.Message);
             }
         }
 
-        // Nút Làm mới
         private void btnLamMoi_Click(object? sender, EventArgs e)
         {
             txtTimKiem.Clear();
@@ -294,14 +283,12 @@ namespace ComputerStore.GUI.Forms.Employees
             XoaTrangONhap();
         }
 
-        // Nút Tìm kiếm
         private void btnTimKiem_Click(object? sender, EventArgs e)
         {
             TaiDanhSach(txtTimKiem.Text);
             XoaTrangONhap();
         }
 
-        // Nhấn Enter trong ô tìm kiếm
         private void txtTimKiem_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)

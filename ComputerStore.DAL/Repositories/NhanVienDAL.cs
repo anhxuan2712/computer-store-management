@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using MySql.Data.MySqlClient;
 using ComputerStore.DAL.Database;
@@ -11,7 +11,6 @@ namespace ComputerStore.DAL.Repositories
         private const string SelectSql =
             "SELECT MaNhanVien, HoTen, GioiTinh, NgaySinh, SoDienThoai, Email, DiaChi, NgayVaoLam, TrangThai, NgayTao FROM NhanVien";
 
-        // 1. Lấy tất cả nhân viên
         public List<NhanVienDTO> LayTatCa()
         {
             string sql = SelectSql + " ORDER BY MaNhanVien;";
@@ -25,7 +24,6 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 2. Tìm kiếm nhân viên theo tên hoặc số điện thoại
         public List<NhanVienDTO> TimKiem(string tuKhoa)
         {
             string sql = SelectSql + " WHERE HoTen LIKE @TuKhoa OR SoDienThoai LIKE @TuKhoa ORDER BY MaNhanVien;";
@@ -40,7 +38,6 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 3. Lấy 1 nhân viên theo mã
         public NhanVienDTO? LayTheoMa(int maNhanVien)
         {
             string sql = SelectSql + " WHERE MaNhanVien = @MaNhanVien LIMIT 1;";
@@ -60,7 +57,6 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 4. Thêm nhân viên mới
         public bool Them(NhanVienDTO nv)
         {
             string sql = "INSERT INTO NhanVien (HoTen, GioiTinh, NgaySinh, SoDienThoai, Email, DiaChi, NgayVaoLam, TrangThai) " +
@@ -77,7 +73,6 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 5. Cập nhật nhân viên
         public bool CapNhat(NhanVienDTO nv)
         {
             string sql = "UPDATE NhanVien SET HoTen = @HoTen, GioiTinh = @GioiTinh, NgaySinh = @NgaySinh, " +
@@ -96,7 +91,6 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 6. Xóa nhân viên
         public bool Xoa(int maNhanVien)
         {
             string sql = "DELETE FROM NhanVien WHERE MaNhanVien = @MaNhanVien;";
@@ -111,7 +105,6 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // Hàm phụ: đọc danh sách nhân viên từ kết quả SQL
         private List<NhanVienDTO> DocDanhSach(MySqlCommand cmd)
         {
             List<NhanVienDTO> danhSach = new List<NhanVienDTO>();

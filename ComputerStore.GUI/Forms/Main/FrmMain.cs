@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 using ComputerStore.DTO.Entities;
@@ -34,16 +34,15 @@ namespace ComputerStore.GUI.Forms.Main
                 tenHienThi = currentEmployee.HoTen;
             }
 
-            string vaiTro = "Nhân viên";
+            string vaiTro = "NhÃ¢n viÃªn";
             if (currentAccount.VaiTro == "Admin")
             {
-                vaiTro = "Quản trị viên";
+                vaiTro = "Quáº£n trá»‹ viÃªn";
             }
 
-            lblUserInfo.Text = "Xin chào: " + tenHienThi + " (" + vaiTro + ")";
-            lblThongTinPhien.Text = "Tài khoản: " + currentAccount.TenDangNhap + " | Nhân viên: " + tenHienThi + " | Vai trò: " + vaiTro;
+            lblUserInfo.Text = "Xin chÃ o: " + tenHienThi + " (" + vaiTro + ")";
+            lblThongTinPhien.Text = "TÃ i khoáº£n: " + currentAccount.TenDangNhap + " | NhÃ¢n viÃªn: " + tenHienThi + " | Vai trÃ²: " + vaiTro;
 
-            // Phân quyền: chỉ Admin mới thấy nút Nhân viên
             if (currentAccount.VaiTro != "Admin")
             {
                 btnNhanVien.Visible = false;
@@ -52,7 +51,6 @@ namespace ComputerStore.GUI.Forms.Main
             HienTrangChu();
         }
 
-        // Hiện màn hình Trang chủ
         private void HienTrangChu()
         {
             if (formDangMo != null)
@@ -64,7 +62,6 @@ namespace ComputerStore.GUI.Forms.Main
             pnlHome.BringToFront();
         }
 
-        // Nhúng Form con vào khung pnlContent ở giữa màn hình
         private void MoFormCon(Form formCon)
         {
             if (formDangMo != null)
@@ -138,7 +135,7 @@ namespace ComputerStore.GUI.Forms.Main
 
         private void btnDangXuat_Click(object? sender, EventArgs e)
         {
-            DialogResult hoi = MessageBox.Show("Bạn có muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult hoi = MessageBox.Show("Báº¡n cÃ³ muá»‘n Ä‘Äƒng xuáº¥t?", "XÃ¡c nháº­n", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (hoi == DialogResult.Yes)
             {
                 IsLogout = true;

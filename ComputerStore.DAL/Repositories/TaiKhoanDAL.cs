@@ -1,4 +1,4 @@
-using MySql.Data.MySqlClient;
+﻿using MySql.Data.MySqlClient;
 using ComputerStore.DAL.Database;
 using ComputerStore.DTO.Entities;
 
@@ -9,21 +9,18 @@ namespace ComputerStore.DAL.Repositories
         private const string SelectSql =
             "SELECT MaTaiKhoan, MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai, NgayTao FROM TaiKhoan";
 
-        // 1. Tìm tài khoản theo tên đăng nhập (dùng lúc đăng nhập)
         public TaiKhoanDTO? LayTheoTenDangNhap(string tenDangNhap)
         {
             string sql = SelectSql + " WHERE TenDangNhap = @GiaTri LIMIT 1;";
             return LayMotBanGhi(sql, tenDangNhap);
         }
 
-        // 2. Tìm tài khoản theo mã nhân viên (dùng trên màn hình nhân viên)
         public TaiKhoanDTO? LayTheoMaNhanVien(int maNhanVien)
         {
             string sql = SelectSql + " WHERE MaNhanVien = @GiaTri LIMIT 1;";
             return LayMotBanGhi(sql, maNhanVien);
         }
 
-        // 3. Thêm tài khoản mới
         public bool Them(TaiKhoanDTO tk)
         {
             string sql = "INSERT INTO TaiKhoan (MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai) " +
@@ -45,7 +42,6 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 4. Cập nhật tài khoản (coDoiMatKhau = true thì đổi mật khẩu, false thì giữ mật khẩu cũ)
         public bool CapNhat(TaiKhoanDTO tk, bool coDoiMatKhau)
         {
             string sql;
@@ -78,7 +74,6 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // Hàm phụ: lấy 1 dòng tài khoản từ MySQL rồi chuyển sang TaiKhoanDTO
         private TaiKhoanDTO? LayMotBanGhi(string sql, object giaTri)
         {
             using (MySqlConnection conn = DbConnection.GetConnection())

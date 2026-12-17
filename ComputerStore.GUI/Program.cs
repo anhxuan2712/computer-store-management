@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using ComputerStore.BLL.Services;
 using ComputerStore.GUI.Forms.Authentication;
@@ -13,15 +13,13 @@ namespace ComputerStore.GUI
         {
             ApplicationConfiguration.Initialize();
 
-            // 1. Kiểm tra kết nối MySQL trước khi mở phần mềm
             DatabaseService databaseService = new DatabaseService();
             if (!databaseService.KiemTraKetNoi(out string thongBao))
             {
-                MessageBox.Show(thongBao, "Lỗi kết nối Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(thongBao, "Lá»—i káº¿t ná»‘i Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            // 2. Vòng lặp: Đăng nhập -> Mở màn hình chính -> Nếu bấm Đăng xuất thì quay lại Đăng nhập
             while (true)
             {
                 FrmLogin frmLogin = new FrmLogin();

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using ComputerStore.BLL.Services;
 using ComputerStore.DTO.Entities;
@@ -35,7 +35,7 @@ namespace ComputerStore.GUI.Forms.Authentication
                 TaiKhoanDTO? tk = taiKhoanBLL.DangNhap(txtTenDangNhap.Text, txtMatKhau.Text, out string thongBao);
                 if (tk == null)
                 {
-                    MessageBox.Show(thongBao, "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(thongBao, "ÄÄƒng nháº­p tháº¥t báº¡i", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtMatKhau.Clear();
                     txtMatKhau.Focus();
                     return;
@@ -48,7 +48,7 @@ namespace ComputerStore.GUI.Forms.Authentication
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi kết nối: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lá»—i káº¿t ná»‘i: " + ex.Message, "Lá»—i", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
