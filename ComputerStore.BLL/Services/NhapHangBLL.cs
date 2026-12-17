@@ -17,14 +17,13 @@ namespace ComputerStore.BLL.Services
             nhapHangDAL = new NhapHangDAL();
         }
 
-        // 1. DU LIEU CHO CAC COMBOBOX VA DANH SACH
+        // 1. Du ieu cho combobox nha cung cap, san pham va datagridview phieu nhap
         public DataTable GetNhaCungCap() => nhapHangDAL.GetNhaCungCap();
         public DataTable GetSanPham() => nhapHangDAL.GetSanPham();
         public DataTable GetDanhSachPhieuNhap() => nhapHangDAL.GetDanhSachPhieuNhap();
         public DataTable GetChiTietPhieuNhap(int maPhieuNhap) => nhapHangDAL.GetChiTietPhieuNhap(maPhieuNhap);
 
-        // 2. THEM MOT SAN PHAM VAO DANH SACH NHAP (CHUA LUU DB)
-        // Neu san pham da co thi cong don so luong va lay don gia moi.
+        // 2. Them mot san pham vao danh sach chi tiet phieu nhap, kiem tra so luong va don gia
         public bool ThemChiTiet(IList<DongChiTietModel> chiTiet, int maSanPham, string tenSanPham,
             int soLuong, decimal donGiaNhap, out string message)
         {
@@ -68,13 +67,13 @@ namespace ComputerStore.BLL.Services
             return true;
         }
 
-        // 3. TINH TONG TIEN PHIEU
+        // 3. Tinh tong tien phieu
         public decimal TinhTongTien(IEnumerable<DongChiTietModel> chiTiet)
         {
             return chiTiet.Sum(x => x.ThanhTien);
         }
 
-        // 4. XAC NHAN PHIEU NHAP: LUU PHIEU, CHI TIET VA TANG TON KHO
+        // 4. Xac nhan nhap hang, luu phieu nhap, chi tiet phieu nhap, cong ton kho
         public bool XacNhanNhap(int maNhaCungCap, int maNhanVien, string? ghiChu,
             IList<DongChiTietModel> chiTiet, out string message, DateTime? ngayNhap = null)
         {

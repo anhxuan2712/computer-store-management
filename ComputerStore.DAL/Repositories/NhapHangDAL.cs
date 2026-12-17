@@ -9,7 +9,7 @@ namespace ComputerStore.DAL.Repositories
 {
     public class NhapHangDAL
     {
-        // 1. DANH SACH NHA CUNG CAP DANG HOAT DONG
+        // 1. Danh sach nha cung cap dang hoat dong
         public DataTable GetNhaCungCap()
         {
             return Query(@"
@@ -19,7 +19,7 @@ namespace ComputerStore.DAL.Repositories
                 ORDER BY TenNhaCungCap;");
         }
 
-        // 2. DANH SACH SAN PHAM DANG KINH DOANH (MA, TEN, GIA NHAP, TON KHO)
+        // 2. Danh sach san pham dang hoat dong
         public DataTable GetSanPham()
         {
             return Query(@"
@@ -34,7 +34,7 @@ namespace ComputerStore.DAL.Repositories
                 ORDER BY TenSanPham;");
         }
 
-        // 3. DANH SACH PHIEU NHAP
+        // 3. Danh sach phieu nhap hang 
         public DataTable GetDanhSachPhieuNhap()
         {
             return Query(@"
@@ -52,7 +52,7 @@ namespace ComputerStore.DAL.Repositories
                 ORDER BY pn.NgayNhap DESC;");
         }
 
-        // 4. CHI TIET MOT PHIEU NHAP
+        // 4. Chi tiet phieu nhap 
         public DataTable GetChiTietPhieuNhap(int maPhieuNhap)
         {
             return Query(@"
@@ -68,9 +68,7 @@ namespace ComputerStore.DAL.Repositories
                 new MySqlParameter("@MaPhieuNhap", maPhieuNhap));
         }
 
-        // 5. LUU PHIEU NHAP DA XAC NHAN
-        // Luu phieu, chi tiet va cong ton kho trong cung mot transaction.
-        // Loi o bat ky buoc nao se rollback toan bo. Tra ve ma phieu nhap vua tao.
+        // 5. Luu phieu nhap va chi tiet phieu nhap, cong ton kho
         public int Insert(PhieuNhapDTO phieuNhap, List<ChiTietPhieuNhapDTO> chiTiet)
         {
             using (MySqlConnection connection = DbConnection.GetConnection())
@@ -151,7 +149,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 6. HAM CHAY CAU SELECT TRA VE DATATABLE
+        // 6. Ham chay cau lenh truy van Database va tra ve DataTable
         private DataTable Query(string query, params MySqlParameter[] parameters)
         {
             using (MySqlConnection connection = DbConnection.GetConnection())

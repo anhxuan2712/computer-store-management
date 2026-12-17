@@ -18,7 +18,7 @@ namespace ComputerStore.DAL.Repositories
                 NgayTao
             FROM KhachHang";
 
-        // 1. LAY DANH SACH KHACH HANG
+        // 1. Lay danh sach khach hang
         public List<KhachHangDTO> GetAll()
         {
             string query = SelectColumns + " ORDER BY MaKhachHang;";
@@ -34,7 +34,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 2. TIM KIEM THEO MA, HO TEN HOAC SO DIEN THOAI
+        // 2. Tim kiem khach hang theo tu khoa (MaKhachHang, HoTen, SoDienThoai)
         public List<KhachHangDTO> Search(string keyword)
         {
             string query = SelectColumns + @"
@@ -57,7 +57,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 3. THEM KHACH HANG, TRA VE MA VUA TAO
+        // 3. Them khach hang moi va tra ve MaKhachHang moi tao
         public int Insert(KhachHangDTO khachHang)
         {
             string query = @"
@@ -78,7 +78,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 4. CAP NHAT KHACH HANG
+        // 4. update thong tin khach hang
         public bool Update(KhachHangDTO khachHang)
         {
             string query = @"
@@ -104,7 +104,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 5. XOA KHACH HANG
+        // 5. Xoa khach hang 
         public bool Delete(int maKhachHang)
         {
             string query = "DELETE FROM KhachHang WHERE MaKhachHang = @MaKhachHang;";
@@ -122,7 +122,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 6. KIEM TRA SO DIEN THOAI DA DUOC KHACH HANG KHAC DUNG CHUA
+        // 6. Kiem tra sdt xem da ton tai hay chua
         public bool ExistsPhone(string soDienThoai, int maKhachHangBoQua)
         {
             string query = @"
@@ -144,7 +144,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 7. KIEM TRA KHACH HANG DA CO HOA DON CHUA
+        // 7. Kiem tra xem khach hang co hoa don hay khong
         public bool HasHoaDon(int maKhachHang)
         {
             string query = "SELECT COUNT(*) FROM HoaDon WHERE MaKhachHang = @MaKhachHang;";
@@ -162,7 +162,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 8. HAM THEM CAC THAM SO KHACH HANG
+        // 8. Ham them cac tham so cho MySqlCommand tu KhachHangDTO
         private void AddKhachHangParameters(MySqlCommand command, KhachHangDTO khachHang)
         {
             command.Parameters.AddWithValue("@HoTen", khachHang.HoTen);
@@ -171,7 +171,7 @@ namespace ComputerStore.DAL.Repositories
             command.Parameters.AddWithValue("@DiaChi", (object?)khachHang.DiaChi ?? DBNull.Value);
         }
 
-        // 9. HAM CHUYEN DU LIEU MYSQL SANG DTO
+        // 9. Ham chuyen du lieu MYSQL sang DTO
         private List<KhachHangDTO> ReadList(MySqlCommand command)
         {
             List<KhachHangDTO> danhSach = new List<KhachHangDTO>();
