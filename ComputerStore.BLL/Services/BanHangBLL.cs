@@ -17,13 +17,12 @@ namespace ComputerStore.BLL.Services
             banHangDAL = new BanHangDAL();
         }
 
-        // 1. DU LIEU CHO CAC COMBOBOX VA DANH SACH
+        // 1. Du lieu cho combobox khach hang, san pham va datagridview hoa don
         public DataTable GetKhachHang() => banHangDAL.GetKhachHang();
         public DataTable GetSanPham() => banHangDAL.GetSanPham();
         public DataTable GetDanhSachHoaDon() => banHangDAL.GetDanhSachHoaDon();
 
-        // 2. THEM SAN PHAM VAO GIO HANG (CHUA LUU DB)
-        // Kiem tra tong so luong trong gio khong vuot qua ton kho hien tai.
+        // 2. Them san pham vao gio hang, kiem tra ton kho va so luong trong gio hang
         public bool ThemVaoGio(IList<DongChiTietModel> gioHang, int maSanPham, string tenSanPham,
             int soLuong, decimal donGiaBan, out string message)
         {
@@ -68,15 +67,13 @@ namespace ComputerStore.BLL.Services
             return true;
         }
 
-        // 3. TINH TONG TIEN GIO HANG
+        // 3. Tinh tong tien cua gio hang
         public decimal TinhTongTien(IEnumerable<DongChiTietModel> gioHang)
         {
             return gioHang.Sum(x => x.ThanhTien);
         }
 
-        // 4. THANH TOAN: LUU HOA DON, CHI TIET VA TRU TON KHO TRONG MOT TRANSACTION
-        // maKhachHang = null nghia la khach le.
-        // Tien khach dua chi dung de kiem tra va tinh tien thoi, khong luu vao DB.
+        // 4. Thanh toan hoa don , luu hoa don va tru ton kho, tra lai tien thoi cho khach
         public bool ThanhToan(int? maKhachHang, int maNhanVien, decimal tienKhachDua, string? ghiChu,
             IList<DongChiTietModel> gioHang, out string message, DateTime? ngayLap = null)
         {

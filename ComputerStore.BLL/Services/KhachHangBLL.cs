@@ -14,13 +14,13 @@ namespace ComputerStore.BLL.Services
             khachHangDAL = new KhachHangDAL();
         }
 
-        // 1. LAY DANH SACH KHACH HANG
+        // 1. Lay danh sach khach hang de hien thi dataGridView
         public List<KhachHangDTO> GetAll()
         {
             return khachHangDAL.GetAll();
         }
 
-        // 2. TIM KIEM (TU KHOA RONG THI TRA VE TAT CA)
+        // 2. Tim kiem khach hang
         public List<KhachHangDTO> Search(string keyword)
         {
             keyword = keyword?.Trim() ?? string.Empty;
@@ -30,7 +30,7 @@ namespace ComputerStore.BLL.Services
                 : khachHangDAL.Search(keyword);
         }
 
-        // 3. THEM KHACH HANG
+        // 3. Them khach hang
         public bool Insert(KhachHangDTO khachHang, out string message)
         {
             if (!Validate(khachHang, out message))
@@ -41,7 +41,7 @@ namespace ComputerStore.BLL.Services
             return true;
         }
 
-        // 4. CAP NHAT KHACH HANG
+        // 4. Cap nhap khach hang
         public bool Update(KhachHangDTO khachHang, out string message)
         {
             if (khachHang.MaKhachHang <= 0)
@@ -63,7 +63,7 @@ namespace ComputerStore.BLL.Services
             return true;
         }
 
-        // 5. XOA KHACH HANG (KHONG CHO XOA NEU DA CO HOA DON)
+        // 5. Xoa khach hang(khong cho phep xoa khach hang da co hoa don)
         public bool Delete(int maKhachHang, out string message)
         {
             if (maKhachHang <= 0)
@@ -88,7 +88,7 @@ namespace ComputerStore.BLL.Services
             return true;
         }
 
-        // 6. KIEM TRA DU LIEU KHACH HANG
+        // 6. Kiem tra du lieu khach hang truoc khi them hoac cap nhap
         private bool Validate(KhachHangDTO khachHang, out string message)
         {
             khachHang.HoTen = khachHang.HoTen?.Trim() ?? string.Empty;

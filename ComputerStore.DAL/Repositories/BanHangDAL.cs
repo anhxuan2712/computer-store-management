@@ -9,7 +9,7 @@ namespace ComputerStore.DAL.Repositories
 {
     public class BanHangDAL
     {
-        // 1. DANH SACH KHACH HANG DE CHON TREN HOA DON
+        // 1. Danh sach khach hang de chon tren combobox
         public DataTable GetKhachHang()
         {
             return Query(@"
@@ -20,7 +20,7 @@ namespace ComputerStore.DAL.Repositories
                 ORDER BY HoTen;");
         }
 
-        // 2. DANH SACH SAN PHAM DANG KINH DOANH (MA, TEN, GIA BAN, TON KHO)
+        // 2. Danh sach san pham dang kinh doanh
         public DataTable GetSanPham()
         {
             return Query(@"
@@ -35,7 +35,7 @@ namespace ComputerStore.DAL.Repositories
                 ORDER BY TenSanPham;");
         }
 
-        // 3. LAY SO LUONG TON HIEN TAI CUA SAN PHAM
+        // 3. Láy so luong ton hien tai cua san pham
         public int GetSoLuongTon(int maSanPham)
         {
             string query = "SELECT SoLuongTon FROM SanPham WHERE MaSanPham = @MaSanPham;";
@@ -54,7 +54,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 4. DANH SACH HOA DON
+        // 4. Danh sach hoa don
         public DataTable GetDanhSachHoaDon()
         {
             return Query(@"
@@ -71,9 +71,7 @@ namespace ComputerStore.DAL.Repositories
                 ORDER BY hd.NgayLap DESC;");
         }
 
-        // 5. LUU HOA DON DA THANH TOAN
-        // Luu hoa don, chi tiet va tru ton kho trong cung mot transaction.
-        // Neu mot san pham khong du ton kho thi rollback toan bo. Tra ve ma hoa don vua tao.
+        // 5. Luu hoa don, chi tiet hoa don va tru ton kho trong 1 transaction
         public int Insert(HoaDonDTO hoaDon, List<ChiTietHoaDonDTO> chiTiet)
         {
             using (MySqlConnection connection = DbConnection.GetConnection())
@@ -107,8 +105,8 @@ namespace ComputerStore.DAL.Repositories
                         {
                             ct.MaHoaDon = hoaDon.MaHoaDon;
 
-                            // Tru ton kho co dieu kien: chi tru khi con du hang
-                            // (tranh ban vuot ton ke ca khi hai may ban cung luc).
+                            // Tru ton kho 
+                            
                             string updateTonKho = @"
                                 UPDATE SanPham
                                 SET SoLuongTon = SoLuongTon - @SoLuong
@@ -154,7 +152,7 @@ namespace ComputerStore.DAL.Repositories
             }
         }
 
-        // 6. HAM CHAY CAU SELECT TRA VE DATATABLE
+        // 6. Ham chay cau lenh seclect va tra ve DataTable
         private DataTable Query(string query, params MySqlParameter[] parameters)
         {
             using (MySqlConnection connection = DbConnection.GetConnection())
