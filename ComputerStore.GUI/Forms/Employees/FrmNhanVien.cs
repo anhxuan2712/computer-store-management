@@ -9,9 +9,16 @@ namespace ComputerStore.GUI.Forms.Employees
     {
         private readonly NhanVienBLL nhanVienBLL = new NhanVienBLL();
         private readonly TaiKhoanBLL taiKhoanBLL = new TaiKhoanBLL();
+        private readonly int maNhanVienDangNhap;
 
         public FrmNhanVien()
         {
+            InitializeComponent();
+        }
+
+        public FrmNhanVien(int maDangNhap)
+        {
+            maNhanVienDangNhap = maDangNhap;
             InitializeComponent();
         }
 
@@ -195,6 +202,13 @@ namespace ComputerStore.GUI.Forms.Employees
             try
             {
                 NhanVienDTO nv = DocDuLieuNhap();
+
+                if (maNhanVienDangNhap > 0 && nv.MaNhanVien == maNhanVienDangNhap && nv.TrangThai == 0)
+                {
+                    MessageBox.Show("Không thể tự chuyển sang 'Đã nghỉ việc' cho tài khoản đang đăng nhập!");
+                    return;
+                }
+
                 bool ok = nhanVienBLL.CapNhat(nv, out string thongBao);
                 MessageBox.Show(thongBao);
 
@@ -216,6 +230,12 @@ namespace ComputerStore.GUI.Forms.Employees
             int ma = 0;
             int.TryParse(txtMa.Text, out ma);
             if (ma <= 0) return;
+
+            if (maNhanVienDangNhap > 0 && ma == maNhanVienDangNhap)
+            {
+                MessageBox.Show("Không thể tự xóa nhân viên đang đăng nhập!");
+                return;
+            }
 
             DialogResult hoi = MessageBox.Show("Bạn có chắc muốn xóa nhân viên này?", "Xác nhận", MessageBoxButtons.YesNo);
             if (hoi != DialogResult.Yes) return;
@@ -248,6 +268,12 @@ namespace ComputerStore.GUI.Forms.Employees
             {
                 string vaiTro = cboVaiTro.Text;
                 int trangThai = cboTrangThaiTK.SelectedIndex == 0 ? 1 : 0;
+
+                if (maNhanVienDangNhap > 0 && ma == maNhanVienDangNhap && (trangThai == 0 || vaiTro != "Admin"))
+                {
+                    MessageBox.Show("Không thể tự khóa hoặc tự hạ quyền Admin đang đăng nhập!");
+                    return;
+                }
 
                 bool ok = taiKhoanBLL.LuuTaiKhoan(ma, txtTenDangNhap.Text, txtMatKhau.Text, vaiTro, trangThai, out string thongBao);
                 MessageBox.Show(thongBao);

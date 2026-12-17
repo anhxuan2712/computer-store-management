@@ -133,7 +133,7 @@ namespace ComputerStore.GUI.Forms.Main
 
         private void btnNhanVien_Click(object? sender, EventArgs e)
         {
-            MoFormCon(new FrmNhanVien());
+            MoFormCon(new FrmNhanVien(currentAccount.MaNhanVien));
         }
 
         private void btnDangXuat_Click(object? sender, EventArgs e)

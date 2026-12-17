@@ -9,6 +9,7 @@ namespace ComputerStore.BLL.Services
     public class TaiKhoanBLL
     {
         private readonly TaiKhoanDAL taiKhoanDAL = new TaiKhoanDAL();
+        private readonly NhanVienDAL nhanVienDAL = new NhanVienDAL();
 
         // 1. Băm mật khẩu sang SHA-256 (khớp với hàm SHA2('123456', 256) trong MySQL)
         public static string BamMatKhau(string matKhau)
@@ -45,6 +46,14 @@ namespace ComputerStore.BLL.Services
             if (tk.TrangThai != 1)
             {
                 thongBao = "Tài khoản này đang bị khóa.";
+                return null;
+            }
+
+            // Kiểm tra nhân viên còn làm việc không (nếu đã nghỉ việc thì chặn đăng nhập)
+            NhanVienDTO? nv = nhanVienDAL.LayTheoMa(tk.MaNhanVien);
+            if (nv == null || nv.TrangThai != 1)
+            {
+                thongBao = "Nhân viên của tài khoản này đã nghỉ việc.";
                 return null;
             }
 
