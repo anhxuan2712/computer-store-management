@@ -28,7 +28,11 @@ namespace ComputerStore.DAL.Database
             return builder.ConnectionString;
         }
 
-        public static MySqlConnection GetConnection() => new MySqlConnection(LayChuoiKetNoi());
+        public static MySqlConnection GetConnection()
+        {
+            string chuoiKetNoi = LayChuoiKetNoi();
+            return new MySqlConnection(chuoiKetNoi);
+        }
 
         public static bool KiemTraKetNoi(out string message)
         {

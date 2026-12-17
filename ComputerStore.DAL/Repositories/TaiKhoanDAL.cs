@@ -10,88 +10,113 @@ namespace ComputerStore.DAL.Repositories
         private const string SelectSql =
             "SELECT MaTaiKhoan, MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai, NgayTao FROM TaiKhoan";
 
-        // 1. TIM TAI KHOAN THEO TEN DANG NHAP
-        public TaiKhoanDTO? LayTheoTenDangNhap(string tenDangNhap) =>
-            LayMotBanGhi(SelectSql + " WHERE TenDangNhap = @Val LIMIT 1;", tenDangNhap);
-
-        // 2. TIM TAI KHOAN THEO MA NHAN VIEN
-        public TaiKhoanDTO? LayTheoMaNhanVien(int maNhanVien) =>
-            LayMotBanGhi(SelectSql + " WHERE MaNhanVien = @Val LIMIT 1;", maNhanVien);
-
-        // 3. KIEM TRA TRUNG TEN DANG NHAP
-        public bool KiemTraTrungTenDangNhap(string tenDangNhap, int excludeMaTaiKhoan = 0)
+        // 1. TÌM TÀI KHOẢN THEO TÊN ĐĂNG NHẬP (dùng khi đăng nhập)
+        public TaiKhoanDTO? LayTheoTenDangNhap(string tenDangNhap)
         {
-            const string sql = "SELECT COUNT(*) FROM TaiKhoan WHERE TenDangNhap = @TenDangNhap AND MaTaiKhoan <> @MaTaiKhoan;";
-
-            using var conn = DbConnection.GetConnection();
-            conn.Open();
-            using var cmd = new MySqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@TenDangNhap", tenDangNhap);
-            cmd.Parameters.AddWithValue("@MaTaiKhoan", excludeMaTaiKhoan);
-
-            return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            string sql = SelectSql + " WHERE TenDangNhap = @GiaTri LIMIT 1;";
+            return LayMotBanGhi(sql, tenDangNhap);
         }
 
-        // 4. THEM TAI KHOAN MOI
+        // 2. TÌM TÀI KHOẢN THEO MÃ NHÂN VIÊN (dùng trên FrmNhanVien)
+        public TaiKhoanDTO? LayTheoMaNhanVien(int maNhanVien)
+        {
+            string sql = SelectSql + " WHERE MaNhanVien = @GiaTri LIMIT 1;";
+            return LayMotBanGhi(sql, maNhanVien);
+        }
+
+        // 3. KIỂM TRA TRÙNG TÊN ĐĂNG NHẬP (bỏ qua chính tài khoản đang sửa)
+        public bool KiemTraTrungTenDangNhap(string tenDangNhap, int maTaiKhoanBoQua = 0)
+        {
+            string sql = "SELECT COUNT(*) FROM TaiKhoan WHERE TenDangNhap = @TenDangNhap AND MaTaiKhoan <> @MaTaiKhoan;";
+
+            using MySqlConnection conn = DbConnection.GetConnection();
+            conn.Open();
+
+            using MySqlCommand cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@TenDangNhap", tenDangNhap);
+            cmd.Parameters.AddWithValue("@MaTaiKhoan", maTaiKhoanBoQua);
+
+            int soLuongTrung = Convert.ToInt32(cmd.ExecuteScalar());
+            return soLuongTrung > 0;
+        }
+
+        // 4. THÊM TÀI KHOẢN MỚI
         public bool Them(TaiKhoanDTO tk)
         {
-            const string sql = @"
+            string sql = @"
                 INSERT INTO TaiKhoan (MaNhanVien, TenDangNhap, MatKhau, VaiTro, TrangThai)
                 VALUES (@MaNhanVien, @TenDangNhap, @MatKhau, @VaiTro, @TrangThai);";
 
-            using var conn = DbConnection.GetConnection();
+            using MySqlConnection conn = DbConnection.GetConnection();
             conn.Open();
-            using var cmd = new MySqlCommand(sql, conn);
+
+            using MySqlCommand cmd = new MySqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("@MaNhanVien", tk.MaNhanVien);
             cmd.Parameters.AddWithValue("@TenDangNhap", tk.TenDangNhap);
             cmd.Parameters.AddWithValue("@MatKhau", tk.MatKhau);
             cmd.Parameters.AddWithValue("@VaiTro", tk.VaiTro);
             cmd.Parameters.AddWithValue("@TrangThai", tk.TrangThai);
 
-            return cmd.ExecuteNonQuery() > 0;
+            int soDongAnhHuong = cmd.ExecuteNonQuery();
+            return soDongAnhHuong > 0;
         }
 
-        // 5. CAP NHAT TAI KHOAN (CO HOAC KHONG DOI MAT KHAU)
-        public bool CapNhat(TaiKhoanDTO tk, bool updatePassword)
+        // 5. CẬP NHẬT TÀI KHOẢN (coDoiMatKhau = true thì đổi luôn mật khẩu, false thì giữ mật khẩu cũ)
+        public bool CapNhat(TaiKhoanDTO tk, bool coDoiMatKhau)
         {
-            string sql = updatePassword
-                ? "UPDATE TaiKhoan SET TenDangNhap = @TenDangNhap, MatKhau = @MatKhau, VaiTro = @VaiTro, TrangThai = @TrangThai WHERE MaTaiKhoan = @MaTaiKhoan;"
-                : "UPDATE TaiKhoan SET TenDangNhap = @TenDangNhap, VaiTro = @VaiTro, TrangThai = @TrangThai WHERE MaTaiKhoan = @MaTaiKhoan;";
+            string sql;
+            if (coDoiMatKhau)
+            {
+                sql = "UPDATE TaiKhoan SET TenDangNhap = @TenDangNhap, MatKhau = @MatKhau, VaiTro = @VaiTro, TrangThai = @TrangThai WHERE MaTaiKhoan = @MaTaiKhoan;";
+            }
+            else
+            {
+                sql = "UPDATE TaiKhoan SET TenDangNhap = @TenDangNhap, VaiTro = @VaiTro, TrangThai = @TrangThai WHERE MaTaiKhoan = @MaTaiKhoan;";
+            }
 
-            using var conn = DbConnection.GetConnection();
+            using MySqlConnection conn = DbConnection.GetConnection();
             conn.Open();
-            using var cmd = new MySqlCommand(sql, conn);
+
+            using MySqlCommand cmd = new MySqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("@TenDangNhap", tk.TenDangNhap);
             cmd.Parameters.AddWithValue("@VaiTro", tk.VaiTro);
             cmd.Parameters.AddWithValue("@TrangThai", tk.TrangThai);
             cmd.Parameters.AddWithValue("@MaTaiKhoan", tk.MaTaiKhoan);
-            if (updatePassword)
-                cmd.Parameters.AddWithValue("@MatKhau", tk.MatKhau);
 
-            return cmd.ExecuteNonQuery() > 0;
+            if (coDoiMatKhau)
+            {
+                cmd.Parameters.AddWithValue("@MatKhau", tk.MatKhau);
+            }
+
+            int soDongAnhHuong = cmd.ExecuteNonQuery();
+            return soDongAnhHuong > 0;
         }
 
-        // HAM PHU: TIM 1 TAI KHOAN VA CHUYEN SANG DTO
-        private static TaiKhoanDTO? LayMotBanGhi(string sql, object value)
+        // HÀM PHỤ: CHẠY CÂU SELECT LẤY 1 TÀI KHOẢN VÀ ĐỔ VÀO DTO
+        private static TaiKhoanDTO? LayMotBanGhi(string sql, object giaTriCanTim)
         {
-            using var conn = DbConnection.GetConnection();
+            using MySqlConnection conn = DbConnection.GetConnection();
             conn.Open();
-            using var cmd = new MySqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@Val", value);
-            using var reader = cmd.ExecuteReader();
 
-            if (!reader.Read()) return null;
+            using MySqlCommand cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@GiaTri", giaTriCanTim);
 
-            return new TaiKhoanDTO
+            using MySqlDataReader reader = cmd.ExecuteReader();
+            if (!reader.Read())
             {
-                MaTaiKhoan = reader.GetInt32("MaTaiKhoan"),
-                MaNhanVien = reader.GetInt32("MaNhanVien"),
-                TenDangNhap = reader.GetString("TenDangNhap"),
-                MatKhau = reader.GetString("MatKhau"),
-                VaiTro = reader.GetString("VaiTro"),
-                TrangThai = reader.GetInt32("TrangThai"),
-                NgayTao = reader.GetDateTime("NgayTao")
-            };
+                return null;
+            }
+
+            TaiKhoanDTO tk = new TaiKhoanDTO();
+            tk.MaTaiKhoan = reader.GetInt32("MaTaiKhoan");
+            tk.MaNhanVien = reader.GetInt32("MaNhanVien");
+            tk.TenDangNhap = reader.GetString("TenDangNhap");
+            tk.MatKhau = reader.GetString("MatKhau");
+            tk.VaiTro = reader.GetString("VaiTro");
+            tk.TrangThai = reader.GetInt32("TrangThai");
+            tk.NgayTao = reader.GetDateTime("NgayTao");
+
+            return tk;
         }
     }
 }
