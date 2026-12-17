@@ -12,7 +12,7 @@ namespace ComputerStore.DAL.Database
 
             if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(password))
             {
-                throw new Exception("ChÆ°a cÃ i Ä‘áº·t biáº¿n mÃ´i trÆ°á»ng COMPUTERSTORE_DB_USER vÃ  COMPUTERSTORE_DB_PASSWORD.");
+                throw new Exception("Chưa cài đặt biến môi trường COMPUTERSTORE_DB_USER và COMPUTERSTORE_DB_PASSWORD.");
             }
 
             return "Server=localhost;Port=3306;Database=ComputerStore;Uid=" + user + ";Pwd=" + password + ";CharSet=utf8mb4;";
@@ -31,13 +31,13 @@ namespace ComputerStore.DAL.Database
                 using (MySqlConnection conn = GetConnection())
                 {
                     conn.Open();
-                    thongBao = "Káº¿t ná»‘i MySQL thÃ nh cÃ´ng!";
+                    thongBao = "Kết nối MySQL thành công!";
                     return true;
                 }
             }
             catch (Exception ex)
             {
-                thongBao = "Káº¿t ná»‘i MySQL tháº¥t báº¡i: " + ex.Message;
+                thongBao = "Kết nối MySQL thất bại: " + ex.Message;
                 return false;
             }
         }

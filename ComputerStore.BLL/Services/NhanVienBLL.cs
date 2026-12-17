@@ -34,12 +34,12 @@ namespace ComputerStore.BLL.Services
 
             if (nv.HoTen == "")
             {
-                thongBao = "Há» tÃªn nhÃ¢n viÃªn khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.";
+                thongBao = "Họ tên nhân viên không được để trống.";
                 return false;
             }
 
             nhanVienDAL.Them(nv);
-            thongBao = "ThÃªm nhÃ¢n viÃªn thÃ nh cÃ´ng.";
+            thongBao = "Thêm nhân viên thành công.";
             return true;
         }
 
@@ -49,18 +49,18 @@ namespace ComputerStore.BLL.Services
 
             if (nv.MaNhanVien <= 0)
             {
-                thongBao = "Vui lÃ²ng chá»n nhÃ¢n viÃªn cáº§n sá»­a.";
+                thongBao = "Vui lòng chọn nhân viên cần sửa.";
                 return false;
             }
 
             if (nv.HoTen == "")
             {
-                thongBao = "Há» tÃªn nhÃ¢n viÃªn khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.";
+                thongBao = "Họ tên nhân viên không được để trống.";
                 return false;
             }
 
             nhanVienDAL.CapNhat(nv);
-            thongBao = "Cáº­p nháº­t nhÃ¢n viÃªn thÃ nh cÃ´ng.";
+            thongBao = "Cập nhật nhân viên thành công.";
             return true;
         }
 
@@ -68,12 +68,12 @@ namespace ComputerStore.BLL.Services
         {
             if (maNhanVien <= 0)
             {
-                thongBao = "Vui lÃ²ng chá»n nhÃ¢n viÃªn cáº§n xÃ³a.";
+                thongBao = "Vui lòng chọn nhân viên cần xóa.";
                 return false;
             }
 
             nhanVienDAL.Xoa(maNhanVien);
-            thongBao = "XÃ³a nhÃ¢n viÃªn thÃ nh cÃ´ng.";
+            thongBao = "Xóa nhân viên thành công.";
             return true;
         }
 

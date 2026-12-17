@@ -34,14 +34,14 @@ namespace ComputerStore.GUI.Forms.Main
                 tenHienThi = currentEmployee.HoTen;
             }
 
-            string vaiTro = "NhÃ¢n viÃªn";
+            string vaiTro = "Nhân viên";
             if (currentAccount.VaiTro == "Admin")
             {
-                vaiTro = "Quáº£n trá»‹ viÃªn";
+                vaiTro = "Quản trị viên";
             }
 
-            lblUserInfo.Text = "Xin chÃ o: " + tenHienThi + " (" + vaiTro + ")";
-            lblThongTinPhien.Text = "TÃ i khoáº£n: " + currentAccount.TenDangNhap + " | NhÃ¢n viÃªn: " + tenHienThi + " | Vai trÃ²: " + vaiTro;
+            lblUserInfo.Text = "Xin chào: " + tenHienThi + " (" + vaiTro + ")";
+            lblThongTinPhien.Text = "Tài khoản: " + currentAccount.TenDangNhap + " | Nhân viên: " + tenHienThi + " | Vai trò: " + vaiTro;
 
             if (currentAccount.VaiTro != "Admin")
             {
@@ -135,7 +135,7 @@ namespace ComputerStore.GUI.Forms.Main
 
         private void btnDangXuat_Click(object? sender, EventArgs e)
         {
-            DialogResult hoi = MessageBox.Show("Báº¡n cÃ³ muá»‘n Ä‘Äƒng xuáº¥t?", "XÃ¡c nháº­n", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult hoi = MessageBox.Show("Bạn có muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (hoi == DialogResult.Yes)
             {
                 IsLogout = true;

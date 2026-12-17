@@ -23,38 +23,38 @@ namespace ComputerStore.BLL.Services
 
             if (tenDangNhap == "" || matKhau == "")
             {
-                thongBao = "Vui lÃ²ng nháº­p Ä‘áº§y Ä‘á»§ tÃªn Ä‘Äƒng nháº­p vÃ  máº­t kháº©u.";
+                thongBao = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
                 return null;
             }
 
             TaiKhoanDTO? tk = taiKhoanDAL.LayTheoTenDangNhap(tenDangNhap);
             if (tk == null)
             {
-                thongBao = "TÃªn Ä‘Äƒng nháº­p hoáº·c máº­t kháº©u khÃ´ng Ä‘Ãºng.";
+                thongBao = "Tên đăng nhập hoặc mật khẩu không đúng.";
                 return null;
             }
 
             string matKhauDaBam = BamMatKhau(matKhau);
             if (tk.MatKhau.ToLower() != matKhauDaBam)
             {
-                thongBao = "TÃªn Ä‘Äƒng nháº­p hoáº·c máº­t kháº©u khÃ´ng Ä‘Ãºng.";
+                thongBao = "Tên đăng nhập hoặc mật khẩu không đúng.";
                 return null;
             }
 
             if (tk.TrangThai != 1)
             {
-                thongBao = "TÃ i khoáº£n nÃ y Ä‘ang bá»‹ khÃ³a.";
+                thongBao = "Tài khoản này đang bị khóa.";
                 return null;
             }
 
             NhanVienDTO? nv = nhanVienDAL.LayTheoMa(tk.MaNhanVien);
             if (nv == null || nv.TrangThai != 1)
             {
-                thongBao = "NhÃ¢n viÃªn cá»§a tÃ i khoáº£n nÃ y Ä‘Ã£ nghá»‰ viá»‡c.";
+                thongBao = "Nhân viên của tài khoản này đã nghỉ việc.";
                 return null;
             }
 
-            thongBao = "ÄÄƒng nháº­p thÃ nh cÃ´ng!";
+            thongBao = "Đăng nhập thành công!";
             return tk;
         }
 
@@ -69,7 +69,7 @@ namespace ComputerStore.BLL.Services
 
             if (tenDangNhap == "")
             {
-                thongBao = "TÃªn Ä‘Äƒng nháº­p khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.";
+                thongBao = "Tên đăng nhập không được để trống.";
                 return false;
             }
 
@@ -79,7 +79,7 @@ namespace ComputerStore.BLL.Services
             {
                 if (matKhau.Length < 6)
                 {
-                    thongBao = "Máº­t kháº©u pháº£i cÃ³ Ã­t nháº¥t 6 kÃ½ tá»±.";
+                    thongBao = "Mật khẩu phải có ít nhất 6 ký tự.";
                     return false;
                 }
 
@@ -91,7 +91,7 @@ namespace ComputerStore.BLL.Services
                 tkMoi.TrangThai = trangThai;
 
                 taiKhoanDAL.Them(tkMoi);
-                thongBao = "ÄÃ£ táº¡o tÃ i khoáº£n thÃ nh cÃ´ng.";
+                thongBao = "Đã tạo tài khoản thành công.";
                 return true;
             }
 
@@ -100,7 +100,7 @@ namespace ComputerStore.BLL.Services
             {
                 if (matKhau.Length < 6)
                 {
-                    thongBao = "Máº­t kháº©u má»›i pháº£i cÃ³ Ã­t nháº¥t 6 kÃ½ tá»±.";
+                    thongBao = "Mật khẩu mới phải có ít nhất 6 ký tự.";
                     return false;
                 }
                 coDoiMatKhau = true;
@@ -112,7 +112,7 @@ namespace ComputerStore.BLL.Services
             taiKhoanCu.TrangThai = trangThai;
 
             taiKhoanDAL.CapNhat(taiKhoanCu, coDoiMatKhau);
-            thongBao = "ÄÃ£ cáº­p nháº­t tÃ i khoáº£n thÃ nh cÃ´ng.";
+            thongBao = "Đã cập nhật tài khoản thành công.";
             return true;
         }
     }

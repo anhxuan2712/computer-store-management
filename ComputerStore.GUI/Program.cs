@@ -16,7 +16,7 @@ namespace ComputerStore.GUI
             DatabaseService databaseService = new DatabaseService();
             if (!databaseService.KiemTraKetNoi(out string thongBao))
             {
-                MessageBox.Show(thongBao, "Lá»—i káº¿t ná»‘i Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(thongBao, "Lỗi kết nối Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
