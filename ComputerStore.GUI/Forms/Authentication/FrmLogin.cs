@@ -1,3 +1,5 @@
+using System;
+using System.Windows.Forms;
 using ComputerStore.BLL.Services;
 using ComputerStore.DTO.Entities;
 
@@ -6,6 +8,7 @@ namespace ComputerStore.GUI.Forms.Authentication
     public partial class FrmLogin : Form
     {
         private readonly TaiKhoanBLL taiKhoanBLL = new TaiKhoanBLL();
+        private readonly NhanVienBLL nhanVienBLL = new NhanVienBLL();
 
         public TaiKhoanDTO? LoggedInAccount { get; private set; }
         public NhanVienDTO? LoggedInEmployee { get; private set; }
@@ -29,30 +32,23 @@ namespace ComputerStore.GUI.Forms.Authentication
         {
             try
             {
-                bool ok = taiKhoanBLL.DangNhap(
-                    txtTenDangNhap.Text,
-                    txtMatKhau.Text,
-                    out TaiKhoanDTO? taiKhoan,
-                    out NhanVienDTO? nhanVien,
-                    out string message);
-
-                if (!ok || taiKhoan == null)
+                TaiKhoanDTO? tk = taiKhoanBLL.DangNhap(txtTenDangNhap.Text, txtMatKhau.Text, out string thongBao);
+                if (tk == null)
                 {
-                    MessageBox.Show(message, "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(thongBao, "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtMatKhau.Clear();
                     txtMatKhau.Focus();
                     return;
                 }
 
-                LoggedInAccount = taiKhoan;
-                LoggedInEmployee = nhanVien;
+                LoggedInAccount = tk;
+                LoggedInEmployee = nhanVienBLL.LayTheoMa(tk.MaNhanVien);
                 DialogResult = DialogResult.OK;
                 Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi kết nối khi đăng nhập: " + ex.Message, "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi kết nối: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

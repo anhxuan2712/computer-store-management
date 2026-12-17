@@ -11,239 +11,155 @@ namespace ComputerStore.DAL.Repositories
         private const string SelectSql =
             "SELECT MaNhanVien, HoTen, GioiTinh, NgaySinh, SoDienThoai, Email, DiaChi, NgayVaoLam, TrangThai, NgayTao FROM NhanVien";
 
-        // 1. LẤY TẤT CẢ NHÂN VIÊN
+        // 1. Lấy tất cả nhân viên
         public List<NhanVienDTO> LayTatCa()
         {
             string sql = SelectSql + " ORDER BY MaNhanVien;";
-
-            using MySqlConnection conn = DbConnection.GetConnection();
-            conn.Open();
-
-            using MySqlCommand cmd = new MySqlCommand(sql, conn);
-            return DocDanhSach(cmd);
+            using (MySqlConnection conn = DbConnection.GetConnection())
+            {
+                conn.Open();
+                using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+                {
+                    return DocDanhSach(cmd);
+                }
+            }
         }
 
-        // 2. TÌM KIẾM NHÂN VIÊN THEO MÃ, HỌ TÊN, SĐT HOẶC EMAIL
+        // 2. Tìm kiếm nhân viên theo tên hoặc số điện thoại
         public List<NhanVienDTO> TimKiem(string tuKhoa)
         {
-            string sql = SelectSql + @"
-                WHERE CAST(MaNhanVien AS CHAR) = @Ma
-                   OR HoTen LIKE @TuKhoa
-                   OR SoDienThoai LIKE @TuKhoa
-                   OR Email LIKE @TuKhoa
-                ORDER BY MaNhanVien;";
-
-            using MySqlConnection conn = DbConnection.GetConnection();
-            conn.Open();
-
-            using MySqlCommand cmd = new MySqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@Ma", tuKhoa);
-            cmd.Parameters.AddWithValue("@TuKhoa", "%" + tuKhoa + "%");
-
-            return DocDanhSach(cmd);
+            string sql = SelectSql + " WHERE HoTen LIKE @TuKhoa OR SoDienThoai LIKE @TuKhoa ORDER BY MaNhanVien;";
+            using (MySqlConnection conn = DbConnection.GetConnection())
+            {
+                conn.Open();
+                using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@TuKhoa", "%" + tuKhoa + "%");
+                    return DocDanhSach(cmd);
+                }
+            }
         }
 
-        // 3. TÌM 1 NHÂN VIÊN THEO MÃ
+        // 3. Lấy 1 nhân viên theo mã
         public NhanVienDTO? LayTheoMa(int maNhanVien)
         {
             string sql = SelectSql + " WHERE MaNhanVien = @MaNhanVien LIMIT 1;";
-
-            using MySqlConnection conn = DbConnection.GetConnection();
-            conn.Open();
-
-            using MySqlCommand cmd = new MySqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
-
-            List<NhanVienDTO> danhSach = DocDanhSach(cmd);
-            if (danhSach.Count > 0)
+            using (MySqlConnection conn = DbConnection.GetConnection())
             {
-                return danhSach[0];
+                conn.Open();
+                using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
+                    List<NhanVienDTO> danhSach = DocDanhSach(cmd);
+                    if (danhSach.Count > 0)
+                    {
+                        return danhSach[0];
+                    }
+                    return null;
+                }
             }
-            return null;
         }
 
-        // 4. THÊM NHÂN VIÊN MỚI
+        // 4. Thêm nhân viên mới
         public bool Them(NhanVienDTO nv)
         {
-            string sql = @"
-                INSERT INTO NhanVien (HoTen, GioiTinh, NgaySinh, SoDienThoai, Email, DiaChi, NgayVaoLam, TrangThai)
-                VALUES (@HoTen, @GioiTinh, @NgaySinh, @SoDienThoai, @Email, @DiaChi, @NgayVaoLam, @TrangThai);";
+            string sql = "INSERT INTO NhanVien (HoTen, GioiTinh, NgaySinh, SoDienThoai, Email, DiaChi, NgayVaoLam, TrangThai) " +
+                         "VALUES (@HoTen, @GioiTinh, @NgaySinh, @SoDienThoai, @Email, @DiaChi, @NgayVaoLam, @TrangThai);";
 
-            using MySqlConnection conn = DbConnection.GetConnection();
-            conn.Open();
-
-            using MySqlCommand cmd = new MySqlCommand(sql, conn);
-            ThemThamSo(cmd, nv);
-
-            int soDongAnhHuong = cmd.ExecuteNonQuery();
-            if (soDongAnhHuong > 0)
+            using (MySqlConnection conn = DbConnection.GetConnection())
             {
-                // Lấy mã tự tăng MySQL vừa sinh gán lại cho đối tượng nv
-                nv.MaNhanVien = (int)cmd.LastInsertedId;
-                return true;
+                conn.Open();
+                using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+                {
+                    ThemThamSo(cmd, nv);
+                    return cmd.ExecuteNonQuery() > 0;
+                }
             }
-            return false;
         }
 
-        // 5. CẬP NHẬT THÔNG TIN NHÂN VIÊN
+        // 5. Cập nhật nhân viên
         public bool CapNhat(NhanVienDTO nv)
         {
-            string sql = @"
-                UPDATE NhanVien
-                SET HoTen = @HoTen,
-                    GioiTinh = @GioiTinh,
-                    NgaySinh = @NgaySinh,
-                    SoDienThoai = @SoDienThoai,
-                    Email = @Email,
-                    DiaChi = @DiaChi,
-                    NgayVaoLam = @NgayVaoLam,
-                    TrangThai = @TrangThai
-                WHERE MaNhanVien = @MaNhanVien;";
+            string sql = "UPDATE NhanVien SET HoTen = @HoTen, GioiTinh = @GioiTinh, NgaySinh = @NgaySinh, " +
+                         "SoDienThoai = @SoDienThoai, Email = @Email, DiaChi = @DiaChi, NgayVaoLam = @NgayVaoLam, " +
+                         "TrangThai = @TrangThai WHERE MaNhanVien = @MaNhanVien;";
 
-            using MySqlConnection conn = DbConnection.GetConnection();
-            conn.Open();
-
-            using MySqlCommand cmd = new MySqlCommand(sql, conn);
-            ThemThamSo(cmd, nv);
-            cmd.Parameters.AddWithValue("@MaNhanVien", nv.MaNhanVien);
-
-            int soDongAnhHuong = cmd.ExecuteNonQuery();
-            return soDongAnhHuong > 0;
+            using (MySqlConnection conn = DbConnection.GetConnection())
+            {
+                conn.Open();
+                using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+                {
+                    ThemThamSo(cmd, nv);
+                    cmd.Parameters.AddWithValue("@MaNhanVien", nv.MaNhanVien);
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
         }
 
-        // 6. XÓA NHÂN VIÊN
+        // 6. Xóa nhân viên
         public bool Xoa(int maNhanVien)
         {
             string sql = "DELETE FROM NhanVien WHERE MaNhanVien = @MaNhanVien;";
-
-            using MySqlConnection conn = DbConnection.GetConnection();
-            conn.Open();
-
-            using MySqlCommand cmd = new MySqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
-
-            int soDongAnhHuong = cmd.ExecuteNonQuery();
-            return soDongAnhHuong > 0;
+            using (MySqlConnection conn = DbConnection.GetConnection())
+            {
+                conn.Open();
+                using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
         }
 
-        // 7. KIỂM TRA TRÙNG SỐ ĐIỆN THOẠI (bỏ qua chính nhân viên đang sửa)
-        public bool KiemTraTrungSoDienThoai(string soDienThoai, int maNhanVienBoQua = 0)
-        {
-            string sql = "SELECT COUNT(*) FROM NhanVien WHERE SoDienThoai = @SoDienThoai AND MaNhanVien <> @MaNhanVien;";
-
-            using MySqlConnection conn = DbConnection.GetConnection();
-            conn.Open();
-
-            using MySqlCommand cmd = new MySqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@SoDienThoai", soDienThoai);
-            cmd.Parameters.AddWithValue("@MaNhanVien", maNhanVienBoQua);
-
-            int soLuongTrung = Convert.ToInt32(cmd.ExecuteScalar());
-            return soLuongTrung > 0;
-        }
-
-        // 8. KIỂM TRA TRÙNG EMAIL (bỏ qua chính nhân viên đang sửa)
-        public bool KiemTraTrungEmail(string email, int maNhanVienBoQua = 0)
-        {
-            string sql = "SELECT COUNT(*) FROM NhanVien WHERE Email = @Email AND MaNhanVien <> @MaNhanVien;";
-
-            using MySqlConnection conn = DbConnection.GetConnection();
-            conn.Open();
-
-            using MySqlCommand cmd = new MySqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@Email", email);
-            cmd.Parameters.AddWithValue("@MaNhanVien", maNhanVienBoQua);
-
-            int soLuongTrung = Convert.ToInt32(cmd.ExecuteScalar());
-            return soLuongTrung > 0;
-        }
-
-        // 9. KIỂM TRA NHÂN VIÊN ĐÃ CÓ TÀI KHOẢN / PHIẾU NHẬP / HÓA ĐƠN CHƯA
-        public bool CoDuLieuLienQuan(int maNhanVien)
-        {
-            string sql = @"
-                SELECT (SELECT COUNT(*) FROM TaiKhoan WHERE MaNhanVien = @MaNhanVien)
-                     + (SELECT COUNT(*) FROM PhieuNhap WHERE MaNhanVien = @MaNhanVien)
-                     + (SELECT COUNT(*) FROM HoaDon WHERE MaNhanVien = @MaNhanVien);";
-
-            using MySqlConnection conn = DbConnection.GetConnection();
-            conn.Open();
-
-            using MySqlCommand cmd = new MySqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
-
-            int tongBanGhiLienQuan = Convert.ToInt32(cmd.ExecuteScalar());
-            return tongBanGhiLienQuan > 0;
-        }
-
-        // HÀM PHỤ 1: ĐỌC TỪNG DÒNG TỪ MYSQL VÀ ĐỔ VÀO DANH SÁCH DTO
-        private static List<NhanVienDTO> DocDanhSach(MySqlCommand cmd)
+        // Hàm phụ: đọc danh sách nhân viên từ kết quả SQL
+        private List<NhanVienDTO> DocDanhSach(MySqlCommand cmd)
         {
             List<NhanVienDTO> danhSach = new List<NhanVienDTO>();
-
-            using MySqlDataReader reader = cmd.ExecuteReader();
-            while (reader.Read())
+            using (MySqlDataReader reader = cmd.ExecuteReader())
             {
-                NhanVienDTO nv = new NhanVienDTO();
-                nv.MaNhanVien = reader.GetInt32("MaNhanVien");
-                nv.HoTen = reader.GetString("HoTen");
-                nv.GioiTinh = DocChuoiCoTheNull(reader, "GioiTinh");
-                nv.NgaySinh = DocNgayCoTheNull(reader, "NgaySinh");
-                nv.SoDienThoai = DocChuoiCoTheNull(reader, "SoDienThoai");
-                nv.Email = DocChuoiCoTheNull(reader, "Email");
-                nv.DiaChi = DocChuoiCoTheNull(reader, "DiaChi");
-                nv.NgayVaoLam = DocNgayCoTheNull(reader, "NgayVaoLam");
-                nv.TrangThai = reader.GetInt32("TrangThai");
-                nv.NgayTao = reader.GetDateTime("NgayTao");
-
-                danhSach.Add(nv);
+                while (reader.Read())
+                {
+                    NhanVienDTO nv = new NhanVienDTO();
+                    nv.MaNhanVien = reader.GetInt32("MaNhanVien");
+                    nv.HoTen = reader.GetString("HoTen");
+                    nv.GioiTinh = DocChuoi(reader, "GioiTinh");
+                    nv.NgaySinh = DocNgay(reader, "NgaySinh");
+                    nv.SoDienThoai = DocChuoi(reader, "SoDienThoai");
+                    nv.Email = DocChuoi(reader, "Email");
+                    nv.DiaChi = DocChuoi(reader, "DiaChi");
+                    nv.NgayVaoLam = DocNgay(reader, "NgayVaoLam");
+                    nv.TrangThai = reader.GetInt32("TrangThai");
+                    nv.NgayTao = reader.GetDateTime("NgayTao");
+                    danhSach.Add(nv);
+                }
             }
-
             return danhSach;
         }
 
-        // HÀM PHỤ 2: ĐỌC CỘT CHUỖI / NGÀY CÓ THỂ NULL (tránh lỗi khi cột trống trong MySQL)
-        private static string? DocChuoiCoTheNull(MySqlDataReader reader, string tenCot)
+        private string? DocChuoi(MySqlDataReader reader, string tenCot)
         {
-            int viTriCot = reader.GetOrdinal(tenCot);
-            if (reader.IsDBNull(viTriCot))
-            {
-                return null;
-            }
-            return reader.GetString(viTriCot);
+            int viTri = reader.GetOrdinal(tenCot);
+            if (reader.IsDBNull(viTri)) return null;
+            return reader.GetString(viTri);
         }
 
-        private static DateTime? DocNgayCoTheNull(MySqlDataReader reader, string tenCot)
+        private DateTime? DocNgay(MySqlDataReader reader, string tenCot)
         {
-            int viTriCot = reader.GetOrdinal(tenCot);
-            if (reader.IsDBNull(viTriCot))
-            {
-                return null;
-            }
-            return reader.GetDateTime(viTriCot);
+            int viTri = reader.GetOrdinal(tenCot);
+            if (reader.IsDBNull(viTri)) return null;
+            return reader.GetDateTime(viTri);
         }
 
-        // HÀM PHỤ 3: NẠP THAM SỐ CHUNG CHO CÂU INSERT VÀ UPDATE
-        private static void ThemThamSo(MySqlCommand cmd, NhanVienDTO nv)
+        private void ThemThamSo(MySqlCommand cmd, NhanVienDTO nv)
         {
             cmd.Parameters.AddWithValue("@HoTen", nv.HoTen);
-            cmd.Parameters.AddWithValue("@GioiTinh", ChuyenSangGiaTriDb(nv.GioiTinh));
-            cmd.Parameters.AddWithValue("@NgaySinh", ChuyenSangGiaTriDb(nv.NgaySinh));
-            cmd.Parameters.AddWithValue("@SoDienThoai", ChuyenSangGiaTriDb(nv.SoDienThoai));
-            cmd.Parameters.AddWithValue("@Email", ChuyenSangGiaTriDb(nv.Email));
-            cmd.Parameters.AddWithValue("@DiaChi", ChuyenSangGiaTriDb(nv.DiaChi));
-            cmd.Parameters.AddWithValue("@NgayVaoLam", ChuyenSangGiaTriDb(nv.NgayVaoLam));
+            cmd.Parameters.AddWithValue("@GioiTinh", nv.GioiTinh == null ? DBNull.Value : nv.GioiTinh);
+            cmd.Parameters.AddWithValue("@NgaySinh", nv.NgaySinh == null ? DBNull.Value : nv.NgaySinh);
+            cmd.Parameters.AddWithValue("@SoDienThoai", nv.SoDienThoai == null ? DBNull.Value : nv.SoDienThoai);
+            cmd.Parameters.AddWithValue("@Email", nv.Email == null ? DBNull.Value : nv.Email);
+            cmd.Parameters.AddWithValue("@DiaChi", nv.DiaChi == null ? DBNull.Value : nv.DiaChi);
+            cmd.Parameters.AddWithValue("@NgayVaoLam", nv.NgayVaoLam == null ? DBNull.Value : nv.NgayVaoLam);
             cmd.Parameters.AddWithValue("@TrangThai", nv.TrangThai);
-        }
-
-        // Nếu giá trị C# là null thì đổi thành DBNull.Value để lưu NULL xuống MySQL
-        private static object ChuyenSangGiaTriDb(object? giaTri)
-        {
-            if (giaTri == null)
-            {
-                return DBNull.Value;
-            }
-            return giaTri;
         }
     }
 }

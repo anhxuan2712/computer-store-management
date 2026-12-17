@@ -12,27 +12,33 @@ namespace ComputerStore.GUI
         static void Main()
         {
             ApplicationConfiguration.Initialize();
+
+            // 1. Kiểm tra kết nối MySQL trước khi mở phần mềm
             DatabaseService databaseService = new DatabaseService();
-            if (!databaseService.KiemTraKetNoi(out string message))
+            if (!databaseService.KiemTraKetNoi(out string thongBao))
             {
-                MessageBox.Show(
-                    message,
-                    "Lỗi kết nối Database",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
+                MessageBox.Show(thongBao, "Lỗi kết nối Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+
+            // 2. Vòng lặp: Đăng nhập -> Mở màn hình chính -> Nếu bấm Đăng xuất thì quay lại Đăng nhập
             while (true)
             {
-                using var frmLogin = new FrmLogin();
-                if (frmLogin.ShowDialog() != DialogResult.OK || frmLogin.LoggedInAccount == null)
+                FrmLogin frmLogin = new FrmLogin();
+                DialogResult ketQua = frmLogin.ShowDialog();
+
+                if (ketQua != DialogResult.OK || frmLogin.LoggedInAccount == null)
+                {
                     break;
-                using var frmMain = new FrmMain(frmLogin.LoggedInAccount, frmLogin.LoggedInEmployee);
+                }
+
+                FrmMain frmMain = new FrmMain(frmLogin.LoggedInAccount, frmLogin.LoggedInEmployee);
                 Application.Run(frmMain);
 
                 if (!frmMain.IsLogout)
+                {
                     break;
+                }
             }
         }
     }

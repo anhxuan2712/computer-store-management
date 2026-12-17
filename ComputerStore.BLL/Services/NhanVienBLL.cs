@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using ComputerStore.DAL.Repositories;
 using ComputerStore.DTO.Entities;
@@ -7,229 +6,95 @@ namespace ComputerStore.BLL.Services
 {
     public class NhanVienBLL
     {
-        private readonly NhanVienDAL nhanVienDAL;
+        private readonly NhanVienDAL nhanVienDAL = new NhanVienDAL();
 
-        public NhanVienBLL()
-        {
-            nhanVienDAL = new NhanVienDAL();
-        }
-
-        // 1. LAY DANH SACH NHAN VIEN
+        // 1. Lấy tất cả nhân viên
         public List<NhanVienDTO> LayTatCa()
         {
             return nhanVienDAL.LayTatCa();
         }
 
-        // 2. TIM KIEM NHAN VIEN
-        public List<NhanVienDTO> TimKiem(string keyword)
+        // 2. Tìm kiếm nhân viên (nếu ô tìm kiếm trống thì lấy tất cả)
+        public List<NhanVienDTO> TimKiem(string tuKhoa)
         {
-            keyword = keyword == null ? string.Empty : keyword.Trim();
-            if (keyword.Length == 0)
+            tuKhoa = tuKhoa.Trim();
+            if (tuKhoa == "")
             {
                 return nhanVienDAL.LayTatCa();
             }
-
-            return nhanVienDAL.TimKiem(keyword);
+            return nhanVienDAL.TimKiem(tuKhoa);
         }
 
-        // 3. TIM NHAN VIEN THEO MA
-        public NhanVienDTO? LayTheoMa(int id)
+        // 3. Lấy 1 nhân viên theo mã
+        public NhanVienDTO? LayTheoMa(int maNhanVien)
         {
-            if (id <= 0)
-                return null;
-
-            return nhanVienDAL.LayTheoMa(id);
+            return nhanVienDAL.LayTheoMa(maNhanVien);
         }
 
-        // 4. THEM NHAN VIEN
-        public bool Them(NhanVienDTO nhanVien, out string message)
+        // 4. Thêm nhân viên mới
+        public bool Them(NhanVienDTO nv, out string thongBao)
         {
-            if (!KiemTraHopLe(nhanVien, out message))
-                return false;
+            ChuanHoa(nv);
 
-            if (!nhanVienDAL.Them(nhanVien))
+            if (nv.HoTen == "")
             {
-                message = "Không thể thêm nhân viên.";
+                thongBao = "Họ tên nhân viên không được để trống.";
                 return false;
             }
 
-            message = $"Đã thêm nhân viên mã {nhanVien.MaNhanVien}.";
+            nhanVienDAL.Them(nv);
+            thongBao = "Thêm nhân viên thành công.";
             return true;
         }
 
-        // 5. CAP NHAT NHAN VIEN
-        public bool CapNhat(NhanVienDTO nhanVien, out string message)
+        // 5. Cập nhật nhân viên
+        public bool CapNhat(NhanVienDTO nv, out string thongBao)
         {
-            if (nhanVien == null || nhanVien.MaNhanVien <= 0)
+            ChuanHoa(nv);
+
+            if (nv.MaNhanVien <= 0)
             {
-                message = "Vui lòng chọn nhân viên cần sửa.";
+                thongBao = "Vui lòng chọn nhân viên cần sửa.";
                 return false;
             }
 
-            if (!KiemTraHopLe(nhanVien, out message))
-                return false;
-
-            if (!nhanVienDAL.CapNhat(nhanVien))
+            if (nv.HoTen == "")
             {
-                message = "Không tìm thấy nhân viên để cập nhật.";
+                thongBao = "Họ tên nhân viên không được để trống.";
                 return false;
             }
 
-            message = "Cập nhật nhân viên thành công.";
+            nhanVienDAL.CapNhat(nv);
+            thongBao = "Cập nhật nhân viên thành công.";
             return true;
         }
 
-        // 6. XOA NHAN VIEN
-        public bool Xoa(int id, out string message)
+        // 6. Xóa nhân viên
+        public bool Xoa(int maNhanVien, out string thongBao)
         {
-            if (id <= 0)
+            if (maNhanVien <= 0)
             {
-                message = "Vui lòng chọn nhân viên cần xóa.";
+                thongBao = "Vui lòng chọn nhân viên cần xóa.";
                 return false;
             }
 
-            if (nhanVienDAL.CoDuLieuLienQuan(id))
-            {
-                message = "Nhân viên đã có tài khoản hoặc chứng từ liên quan, không thể xóa. Hãy chuyển trạng thái sang 'Đã nghỉ việc'.";
-                return false;
-            }
-
-            if (!nhanVienDAL.Xoa(id))
-            {
-                message = "Không tìm thấy nhân viên để xóa.";
-                return false;
-            }
-
-            message = "Đã xóa nhân viên.";
+            nhanVienDAL.Xoa(maNhanVien);
+            thongBao = "Xóa nhân viên thành công.";
             return true;
         }
 
-        // 7. KIEM TRA DU LIEU NHAN VIEN
-        private bool KiemTraHopLe(NhanVienDTO nhanVien, out string message)
+        // Xóa khoảng trắng thừa; ô SĐT/Email/Địa chỉ để trống thì đổi thành null để không lỗi UNIQUE trong MySQL
+        private void ChuanHoa(NhanVienDTO nv)
         {
-            if (nhanVien == null)
-            {
-                message = "Thông tin nhân viên không hợp lệ.";
-                return false;
-            }
+            nv.HoTen = nv.HoTen.Trim();
+            if (string.IsNullOrWhiteSpace(nv.SoDienThoai)) nv.SoDienThoai = null;
+            else nv.SoDienThoai = nv.SoDienThoai.Trim();
 
-            // Chuẩn hóa dữ liệu: xóa khoảng trắng thừa, chuỗi rỗng đổi thành null cho các cột không bắt buộc
-            nhanVien.HoTen = nhanVien.HoTen == null ? string.Empty : nhanVien.HoTen.Trim();
-            nhanVien.GioiTinh = string.IsNullOrWhiteSpace(nhanVien.GioiTinh) ? "Khac" : nhanVien.GioiTinh.Trim();
-            nhanVien.SoDienThoai = string.IsNullOrWhiteSpace(nhanVien.SoDienThoai) ? null : nhanVien.SoDienThoai.Trim();
-            nhanVien.Email = string.IsNullOrWhiteSpace(nhanVien.Email) ? null : nhanVien.Email.Trim();
-            nhanVien.DiaChi = string.IsNullOrWhiteSpace(nhanVien.DiaChi) ? null : nhanVien.DiaChi.Trim();
+            if (string.IsNullOrWhiteSpace(nv.Email)) nv.Email = null;
+            else nv.Email = nv.Email.Trim();
 
-            if (nhanVien.HoTen.Length == 0)
-            {
-                message = "Họ tên nhân viên không được để trống.";
-                return false;
-            }
-
-            if (nhanVien.HoTen.Length > 100)
-            {
-                message = "Họ tên nhân viên không được vượt quá 100 ký tự.";
-                return false;
-            }
-
-            if (nhanVien.GioiTinh != "Nam" && nhanVien.GioiTinh != "Nu" && nhanVien.GioiTinh != "Khac")
-            {
-                message = "Giới tính chỉ được chọn Nam, Nu hoặc Khac.";
-                return false;
-            }
-
-            if (nhanVien.NgaySinh.HasValue && nhanVien.NgaySinh.Value.Date > DateTime.Today)
-            {
-                message = "Ngày sinh không được lớn hơn ngày hiện tại.";
-                return false;
-            }
-
-            if (nhanVien.SoDienThoai != null)
-            {
-                if (!KiemTraSoDienThoaiHopLe(nhanVien.SoDienThoai))
-                {
-                    message = "Số điện thoại phải bắt đầu bằng 0 và gồm 10-11 chữ số.";
-                    return false;
-                }
-
-                if (nhanVienDAL.KiemTraTrungSoDienThoai(nhanVien.SoDienThoai, nhanVien.MaNhanVien))
-                {
-                    message = "Số điện thoại này đã thuộc về nhân viên khác.";
-                    return false;
-                }
-            }
-
-            if (nhanVien.Email != null)
-            {
-                if (nhanVien.Email.Length > 100)
-                {
-                    message = "Email không được vượt quá 100 ký tự.";
-                    return false;
-                }
-
-                if (!KiemTraEmailHopLe(nhanVien.Email))
-                {
-                    message = "Email không đúng định dạng.";
-                    return false;
-                }
-
-                if (nhanVienDAL.KiemTraTrungEmail(nhanVien.Email, nhanVien.MaNhanVien))
-                {
-                    message = "Email này đã thuộc về nhân viên khác.";
-                    return false;
-                }
-            }
-
-            if (nhanVien.DiaChi != null && nhanVien.DiaChi.Length > 255)
-            {
-                message = "Địa chỉ không được vượt quá 255 ký tự.";
-                return false;
-            }
-
-            if (nhanVien.TrangThai != 0 && nhanVien.TrangThai != 1)
-            {
-                message = "Trạng thái chỉ được nhận 0 (Đã nghỉ) hoặc 1 (Đang làm).";
-                return false;
-            }
-
-            message = string.Empty;
-            return true;
-        }
-
-        // Kiểm tra SĐT Việt Nam: bắt đầu bằng '0', dài 10-11 ký tự và toàn bộ là chữ số
-        private bool KiemTraSoDienThoaiHopLe(string sdt)
-        {
-            if (sdt.Length < 10 || sdt.Length > 11)
-                return false;
-
-            if (sdt[0] != '0')
-                return false;
-
-            foreach (char c in sdt)
-            {
-                if (!char.IsDigit(c))
-                    return false;
-            }
-
-            return true;
-        }
-
-        // Kiểm tra Email cơ bản: không có khoảng trắng, có 1 dấu '@' và có dấu '.' phía sau '@'
-        private bool KiemTraEmailHopLe(string email)
-        {
-            if (email.Contains(' '))
-                return false;
-
-            int atIndex = email.IndexOf('@');
-            int lastAtIndex = email.LastIndexOf('@');
-            if (atIndex <= 0 || atIndex != lastAtIndex)
-                return false;
-
-            int dotIndex = email.IndexOf('.', atIndex + 1);
-            if (dotIndex <= atIndex + 1 || dotIndex >= email.Length - 1)
-                return false;
-
-            return true;
+            if (string.IsNullOrWhiteSpace(nv.DiaChi)) nv.DiaChi = null;
+            else nv.DiaChi = nv.DiaChi.Trim();
         }
     }
 }

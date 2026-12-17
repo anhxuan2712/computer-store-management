@@ -8,181 +8,109 @@ namespace ComputerStore.BLL.Services
 {
     public class TaiKhoanBLL
     {
-        private readonly TaiKhoanDAL taiKhoanDAL;
-        private readonly NhanVienDAL nhanVienDAL;
+        private readonly TaiKhoanDAL taiKhoanDAL = new TaiKhoanDAL();
 
-        public TaiKhoanBLL()
+        // 1. Băm mật khẩu sang SHA-256 (khớp với hàm SHA2('123456', 256) trong MySQL)
+        public static string BamMatKhau(string matKhau)
         {
-            taiKhoanDAL = new TaiKhoanDAL();
-            nhanVienDAL = new NhanVienDAL();
+            byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(matKhau));
+            return Convert.ToHexString(bytes).ToLower();
         }
 
-        // 1. BAM MAT KHAU BANG SHA-256 (KHOP VOI HAM SHA2(..., 256) TRONG MYSQL)
-        public static string BamMatKhau(string plainPassword)
+        // 2. Đăng nhập: thành công trả về TaiKhoanDTO, thất bại trả về null kèm thông báo
+        public TaiKhoanDTO? DangNhap(string tenDangNhap, string matKhau, out string thongBao)
         {
-            byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(plainPassword));
-            return Convert.ToHexString(bytes).ToLowerInvariant();
-        }
+            tenDangNhap = tenDangNhap.Trim();
 
-        // 2. DANG NHAP HE THONG
-        public bool DangNhap(
-            string tenDangNhap,
-            string matKhau,
-            out TaiKhoanDTO? taiKhoan,
-            out NhanVienDTO? nhanVien,
-            out string message)
-        {
-            taiKhoan = null;
-            nhanVien = null;
-
-            tenDangNhap = tenDangNhap?.Trim() ?? string.Empty;
-            matKhau = matKhau ?? string.Empty;
-
-            if (tenDangNhap.Length == 0)
+            if (tenDangNhap == "" || matKhau == "")
             {
-                message = "Vui lòng nhập tên đăng nhập.";
-                return false;
-            }
-
-            if (matKhau.Length == 0)
-            {
-                message = "Vui lòng nhập mật khẩu.";
-                return false;
+                thongBao = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
+                return null;
             }
 
             TaiKhoanDTO? tk = taiKhoanDAL.LayTheoTenDangNhap(tenDangNhap);
             if (tk == null)
             {
-                message = "Tên đăng nhập hoặc mật khẩu không đúng.";
-                return false;
+                thongBao = "Tên đăng nhập hoặc mật khẩu không đúng.";
+                return null;
             }
 
-            string hashedInput = BamMatKhau(matKhau);
-            if (!string.Equals(tk.MatKhau, hashedInput, StringComparison.OrdinalIgnoreCase))
+            string matKhauDaBam = BamMatKhau(matKhau);
+            if (tk.MatKhau.ToLower() != matKhauDaBam)
             {
-                message = "Tên đăng nhập hoặc mật khẩu không đúng.";
-                return false;
+                thongBao = "Tên đăng nhập hoặc mật khẩu không đúng.";
+                return null;
             }
 
             if (tk.TrangThai != 1)
             {
-                message = "Tài khoản này đang bị khóa. Vui lòng liên hệ quản trị viên.";
-                return false;
+                thongBao = "Tài khoản này đang bị khóa.";
+                return null;
             }
 
-            NhanVienDTO? nv = nhanVienDAL.LayTheoMa(tk.MaNhanVien);
-            if (nv == null || nv.TrangThai != 1)
-            {
-                message = "Nhân viên của tài khoản này đã ngừng làm việc.";
-                return false;
-            }
-
-            taiKhoan = tk;
-            nhanVien = nv;
-            message = "Đăng nhập thành công.";
-            return true;
+            thongBao = "Đăng nhập thành công!";
+            return tk;
         }
 
-        // 3. LAY TAI KHOAN THEO MA NHAN VIEN
+        // 3. Lấy tài khoản của 1 nhân viên
         public TaiKhoanDTO? LayTheoMaNhanVien(int maNhanVien)
         {
-            if (maNhanVien <= 0)
-                return null;
-
             return taiKhoanDAL.LayTheoMaNhanVien(maNhanVien);
         }
 
-        // 4. CAP MOI HOAC CAP NHAT TAI KHOAN CHO NHAN VIEN
-        public bool LuuTaiKhoan(
-            int maNhanVien,
-            string tenDangNhap,
-            string matKhau,
-            string vaiTro,
-            int trangThai,
-            out string message)
+        // 4. Cấp mới hoặc cập nhật tài khoản cho nhân viên
+        public bool LuuTaiKhoan(int maNhanVien, string tenDangNhap, string matKhau, string vaiTro, int trangThai, out string thongBao)
         {
-            if (maNhanVien <= 0)
+            tenDangNhap = tenDangNhap.Trim();
+
+            if (tenDangNhap == "")
             {
-                message = "Vui lòng chọn nhân viên cần cấp/cập nhật tài khoản.";
+                thongBao = "Tên đăng nhập không được để trống.";
                 return false;
             }
 
-            tenDangNhap = tenDangNhap?.Trim() ?? string.Empty;
-            matKhau = matKhau ?? string.Empty;
-            vaiTro = vaiTro?.Trim() ?? "NhanVien";
+            TaiKhoanDTO? taiKhoanCu = taiKhoanDAL.LayTheoMaNhanVien(maNhanVien);
 
-            if (tenDangNhap.Length < 3 || tenDangNhap.Length > 50)
+            // Trường hợp 1: Nhân viên chưa có tài khoản -> Thêm mới
+            if (taiKhoanCu == null)
             {
-                message = "Tên đăng nhập phải từ 3 đến 50 ký tự.";
-                return false;
-            }
-
-            if (tenDangNhap.Contains(' '))
-            {
-                message = "Tên đăng nhập không được chứa khoảng trắng.";
-                return false;
-            }
-
-            if (vaiTro != "Admin" && vaiTro != "NhanVien")
-            {
-                message = "Vai trò chỉ được chọn Admin hoặc NhanVien.";
-                return false;
-            }
-
-            if (trangThai != 0 && trangThai != 1)
-            {
-                message = "Trạng thái tài khoản không hợp lệ.";
-                return false;
-            }
-
-            TaiKhoanDTO? existing = taiKhoanDAL.LayTheoMaNhanVien(maNhanVien);
-            int currentAccountId = existing?.MaTaiKhoan ?? 0;
-
-            if (taiKhoanDAL.KiemTraTrungTenDangNhap(tenDangNhap, currentAccountId))
-            {
-                message = "Tên đăng nhập đã được sử dụng bởi nhân viên khác.";
-                return false;
-            }
-
-            if (existing == null)
-            {
-                if (string.IsNullOrWhiteSpace(matKhau) || matKhau.Length < 6)
+                if (matKhau.Length < 6)
                 {
-                    message = "Mật khẩu tạo mới phải có ít nhất 6 ký tự và không chỉ chứa khoảng trắng.";
+                    thongBao = "Mật khẩu phải có ít nhất 6 ký tự.";
                     return false;
                 }
 
-                TaiKhoanDTO newAccount = new TaiKhoanDTO
-                {
-                    MaNhanVien = maNhanVien,
-                    TenDangNhap = tenDangNhap,
-                    MatKhau = BamMatKhau(matKhau),
-                    VaiTro = vaiTro,
-                    TrangThai = trangThai
-                };
+                TaiKhoanDTO tkMoi = new TaiKhoanDTO();
+                tkMoi.MaNhanVien = maNhanVien;
+                tkMoi.TenDangNhap = tenDangNhap;
+                tkMoi.MatKhau = BamMatKhau(matKhau);
+                tkMoi.VaiTro = vaiTro;
+                tkMoi.TrangThai = trangThai;
 
-                taiKhoanDAL.Them(newAccount);
-                message = "Đã tạo tài khoản cho nhân viên.";
+                taiKhoanDAL.Them(tkMoi);
+                thongBao = "Đã tạo tài khoản thành công.";
                 return true;
             }
 
-            bool updatePassword = matKhau.Length > 0;
-            if (updatePassword && (string.IsNullOrWhiteSpace(matKhau) || matKhau.Length < 6))
+            // Trường hợp 2: Nhân viên đã có tài khoản -> Cập nhật
+            bool coDoiMatKhau = false;
+            if (matKhau != "")
             {
-                message = "Mật khẩu mới phải có ít nhất 6 ký tự và không chỉ chứa khoảng trắng.";
-                return false;
+                if (matKhau.Length < 6)
+                {
+                    thongBao = "Mật khẩu mới phải có ít nhất 6 ký tự.";
+                    return false;
+                }
+                coDoiMatKhau = true;
+                taiKhoanCu.MatKhau = BamMatKhau(matKhau);
             }
 
-            existing.TenDangNhap = tenDangNhap;
-            existing.VaiTro = vaiTro;
-            existing.TrangThai = trangThai;
-            if (updatePassword)
-            {
-                existing.MatKhau = BamMatKhau(matKhau);
-            }
+            taiKhoanCu.TenDangNhap = tenDangNhap;
+            taiKhoanCu.VaiTro = vaiTro;
+            taiKhoanCu.TrangThai = trangThai;
 
-            taiKhoanDAL.CapNhat(existing, updatePassword);
-            message = "Đã cập nhật tài khoản thành công.";
+            taiKhoanDAL.CapNhat(taiKhoanCu, coDoiMatKhau);
+            thongBao = "Đã cập nhật tài khoản thành công.";
             return true;
         }
     }
